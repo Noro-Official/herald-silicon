@@ -30,6 +30,7 @@
       "instances": { "tdc.ring": { "location": [2.88, 3.78], "orientation": "N" } }
     }
   },
+  "PDN_MACRO_CONNECTIONS": ["tdc.ring VPWR VGND VPWR VGND"],
   "PDN_CFG": "dir::ring/pdn.tcl",
   "FP_MACRO_HORIZONTAL_HALO": 1.92,
   "FP_MACRO_VERTICAL_HALO": 3.78,
