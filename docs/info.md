@@ -2,7 +2,7 @@
 
 Two particle detectors, X and Y, sit one above the other. A cosmic-ray muon goes through both within a few nanoseconds. The chip measures the gap between the two pulses. If they are close enough, and there is still time to act, it raises HOLD for a fixed time. In the Herald project HOLD would ask a quantum computer to wait before a sensitive step.
 
-**Timing.** A ring of 15 gates starts with the first pulse. The second pulse photographs all 15 nodes at once, and a counter keeps the laps. One step is one gate delay: about 31, 50 or 82 ps in the cold, typical and hot simulations of the finished layout. Gate delay changes with temperature, so the chip makes two test pulses a known number of clock periods apart. Reading those turns steps into time.
+**Timing.** A ring of 15 gates starts with the first pulse. The second pulse photographs all 15 nodes at once, and a counter keeps the laps. One step is one gate delay: about 30, 45 or 71 ps in the cold, typical and hot simulations of the official layout. Gate delay changes with temperature, so the chip makes two test pulses a known number of clock periods apart. Reading those turns steps into time.
 
 **Safety of HOLD**
 
