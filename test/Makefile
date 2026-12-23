@@ -39,6 +39,9 @@ endif
 # Allow sharing configuration between design and testbench via `include`:
 COMPILE_ARGS 		+= -I$(SRC_DIR)
 
+# The hand-drawn ring is a block without gates, so both simulations use its model.
+VERILOG_SOURCES += $(SRC_DIR)/ring/herald_ring_model.v
+
 # Include the testbench sources:
 VERILOG_SOURCES += $(PWD)/tb.v
 TOPLEVEL = tb

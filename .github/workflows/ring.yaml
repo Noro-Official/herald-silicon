@@ -1,0 +1,52 @@
+name: ring
+# The hand-drawn delay ring: redraw, design rules, layout against schematic, extraction, and 643 transistor-level simulations.
+on:
+  push:
+    paths: ['ring/**', 'src/ring/**', '.github/workflows/ring.yaml']
+  workflow_dispatch:
+env:
+  PDK_ROOT: ${{ github.workspace }}/pdk
+jobs:
+  tools:
+    runs-on: ubuntu-24.04
+    steps:
+      - id: c
+        uses: actions/cache@v4
+        with: { path: ~/eda, key: eda-ngspice47-magic8.3-va1 }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq bison flex autoconf automake libtool libreadline-dev llvm-18-dev clang-18 lld-18 libpolly-18-dev libzstd-dev zlib1g-dev libxml2-dev tcl-dev tk-dev m4 libcairo2-dev tcsh csh
+          mkdir -p ~/eda ~/b; cd ~/b
+          git clone -q --depth 1 -b ngspice-47 https://github.com/ngspice/ngspice; cd ngspice; ./autogen.sh > a.log 2>&1; mkdir r; cd r; ../configure --prefix=$HOME/eda/ngspice --disable-debug --without-x --enable-osdi --enable-klu --enable-xspice > c.log; make -j4 > m.log 2>&1; make install > i.log
+          cd ~/b; git clone -q --depth 1 https://github.com/RTimothyEdwards/magic; cd magic; ./configure --prefix=$HOME/eda/magic --without-opengl > c.log; make -j4 > m.log 2>&1; make install > i.log
+          cd ~/b; git clone -q --depth 1 https://github.com/RTimothyEdwards/netgen; cd netgen; ./configure --prefix=$HOME/eda/netgen > c.log; make > m.log 2>&1; make install > i.log
+          cd ~/b; git clone -q --depth 1 https://github.com/arpadbuermen/OpenVAF; cd OpenVAF; LLVM_SYS_181_PREFIX=/usr/lib/llvm-18 cargo build -q --release --features llvm18 --bin openvaf-r
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/IHP-GmbH/IHP-Open-PDK p; git -C p sparse-checkout set ihp-sg13g2/libs.tech/verilog-a
+          for m in psp103/psp103 psp103/psp103_nqs r3_cmc/r3_cmc; do target/release/openvaf-r -D__NGSPICE__ --target_cpu generic -o ~/eda/$(basename $m).osdi p/ihp-sg13g2/libs.tech/verilog-a/$m.va; done
+          for m in psp103 psp103_nqs r3_cmc; do echo "osdi '$HOME/eda/$m.osdi'"; done > ~/eda/.spiceinit; ls -la ~/eda
+  layout:
+    needs: tools
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v4
+        with: { path: ~/eda, key: eda-ngspice47-magic8.3-va1, fail-on-cache-miss: true }
+      - name: Check the layout
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq tcl tk libcairo2 tcsh; pip install -q --break-system-packages klayout
+          wget -q https://www.klayout.org/downloads/Ubuntu-24/klayout_0.30.4-1_amd64.deb && sudo apt-get install -y -qq ./klayout_0.30.4-1_amd64.deb
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/IHP-GmbH/IHP-Open-PDK pdk; git -C pdk sparse-checkout set ihp-sg13cmos5l/libs.tech ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell ihp-sg13g2/libs.tech/klayout
+          PATH=~/eda/magic/bin:~/eda/netgen/bin:$PATH bash ring/check.sh
+  simulate:
+    needs: tools
+    runs-on: ubuntu-24.04
+    strategy: { fail-fast: false, matrix: { shard: [0,1,2,3,4,5,6,7,8,9,10,11] } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v4
+        with: { path: ~/eda, key: eda-ngspice47-magic8.3-va1, fail-on-cache-miss: true }
+      - name: Simulate
+        run: |
+          pip install -q --break-system-packages numpy; sudo apt-get update -qq; sudo apt-get install -y -qq libreadline8t64 libgomp1
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/IHP-GmbH/IHP-Open-PDK pdk; git -C pdk sparse-checkout set ihp-sg13cmos5l/libs.tech/ngspice ihp-sg13g2/libs.tech/ngspice ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/spice
+          NGSPICE=~/eda/ngspice/bin/ngspice OSDI_DIR=~/eda python3 ring/sim.py ${{ matrix.shard }} 12

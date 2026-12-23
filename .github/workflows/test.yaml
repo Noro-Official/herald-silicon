@@ -54,3 +54,17 @@ jobs:
       - uses: actions/checkout@v7
       - uses: YosysHQ/setup-oss-cad-suite@v3
       - run: bash formal/run_all.sh
+
+  # Verilator: lint, and the voted timers against an independent model.
+  verilator:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - run: |
+          verilator --version; /usr/bin/env python3 -c 'import sys; print(sys.version)'
+          verilator --lint-only -DSIM --timing -Wall -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-MULTITOP -Wno-SYNCASYNCNET -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-CASEINCOMPLETE --top-module tt_um_herald_hold $(ls src/*.v) src/ring/herald_ring_model.v
+          python3 -m pip install -q -r test/requirements.txt && cd test/unit && make && python3 -m cocotb_tools.check_results results.xml

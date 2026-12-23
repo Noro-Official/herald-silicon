@@ -29,7 +29,7 @@ def enemies(ks):
     return bits,tim,e
 if __name__=='__main__':
     die,ff=read(sys.argv[2]);want=float(sys.argv[3]) if len(sys.argv)>3 else 10;ks={n:key(n) for n in ff if key(n)};bits,tim,e=enemies(ks)
-    ok=len(bits)==70 and all(len(g)==3 for g in bits.values()) and sorted(map(len,tim.values()))==[15]*3
+    ok=len(bits)==73 and all(len(g)==3 for g in bits.values()) and sorted(map(len,tim.values()))==[15]*3
     print('PASS ' if ok else 'FAIL ',f'{len(bits)} voted bits with {sum(map(len,bits.values()))} separate flip-flops, {len(tim)} timers with {sum(map(len,tim.values()))}')
     worst=lambda P,ns:min(((gap(P[n],P[m]),n,m) for n in ns for m in e[n]),default=(0,'',''))
     if sys.argv[1]=='check':

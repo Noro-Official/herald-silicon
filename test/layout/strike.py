@@ -18,7 +18,7 @@ def model(m):
 c=re.sub(r'module (sg13cmos5l_dfr\w+)\s*(\(.*?\);.*?)endmodule',model,c,flags=re.S);open(w+'/cells.v','w').write(c)
 ps=[]
 for k in range(P):
-    subprocess.check_call(['iverilog','-g2012','-gspecify',f'-DNFF={len(ff)}',f'-DSDF="{w}/typ.sdf"',f'-DOUT="{w}/o{k}"','-s','tb','-o',f'{w}/s{k}',here+'/tb_strike.v',w+'/gl.v',w+'/cells.v',V+'sg13cmos5l_udp.v'])
+    subprocess.check_call(['iverilog','-g2012','-gspecify',f'-DNFF={len(ff)}',f'-DSDF="{w}/typ.sdf"',f'-DOUT="{w}/o{k}"','-s','tb','-o',f'{w}/s{k}',here+'/tb_strike.v',here+'/../../src/ring/herald_ring_model.v',w+'/gl.v',w+'/cells.v',V+'sg13cmos5l_udp.v'])
     ps.append(subprocess.Popen(['vvp',f'{w}/s{k}',f'+first={k}',f'+step={P}',f'+trials={trials}'],stdout=open(f'{w}/l{k}','w'),stderr=subprocess.STDOUT))
 for p in ps:p.wait()
 log=''.join(open(f'{w}/l{k}').read() for k in range(P));res=sorted([list(map(int,l.split()[1:])) for k in range(P) for l in open(f'{w}/o{k}') if l.startswith('ff')])

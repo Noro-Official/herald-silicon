@@ -1,0 +1,42 @@
+library (herald_ring) {
+  delay_model : table_lookup; time_unit : "1ns"; voltage_unit : "1V"; current_unit : "1mA"; pulling_resistance_unit : "1kohm"; leakage_power_unit : "1nW"; capacitive_load_unit (1,pf);
+  nom_voltage : 1.2; nom_temperature : 25; nom_process : 1; default_max_transition : 2.5;
+  slew_lower_threshold_pct_rise : 20; slew_upper_threshold_pct_rise : 80; slew_lower_threshold_pct_fall : 20; slew_upper_threshold_pct_fall : 80;
+  input_threshold_pct_rise : 50; input_threshold_pct_fall : 50; output_threshold_pct_rise : 50; output_threshold_pct_fall : 50;
+  voltage_map (VPWR, 1.2); voltage_map (VGND, 0);
+  type (b15) { base_type : array; data_type : bit; bit_width : 15; bit_from : 14; bit_to : 0; downto : true; }
+  type (b8) { base_type : array; data_type : bit; bit_width : 8; bit_from : 7; bit_to : 0; downto : true; }
+  cell (herald_ring) {
+    area : 1905.12; dont_touch : true; dont_use : true; interface_timing : true; is_macro_cell : true;
+    pg_pin (VPWR) { voltage_name : VPWR; pg_type : primary_power; }
+    pg_pin (VGND) { voltage_name : VGND; pg_type : primary_ground; }
+    bus (n) { bus_type : b15; direction : output; max_capacitance : 0.1;
+      pin (n[0]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[1]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[2]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[3]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[4]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[5]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[6]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[7]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[8]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[9]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[10]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[11]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[12]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[13]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (n[14]) { direction : output; max_capacitance : 0.1; related_power_pin : VPWR; related_ground_pin : VGND; }
+    }
+    bus (s) { bus_type : b8; direction : input; capacitance : 0.002;
+      pin (s[0]) { direction : input; capacitance : 0.002; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (s[1]) { direction : input; capacitance : 0.002; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (s[2]) { direction : input; capacitance : 0.002; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (s[3]) { direction : input; capacitance : 0.002; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (s[4]) { direction : input; capacitance : 0.002; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (s[5]) { direction : input; capacitance : 0.002; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (s[6]) { direction : input; capacitance : 0.002; related_power_pin : VPWR; related_ground_pin : VGND; }
+      pin (s[7]) { direction : input; capacitance : 0.002; related_power_pin : VPWR; related_ground_pin : VGND; }
+    }
+    pin (en) { direction : input; capacitance : 0.006; related_power_pin : VPWR; related_ground_pin : VGND; }
+  }
+}

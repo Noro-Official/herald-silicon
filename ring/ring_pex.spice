@@ -1,0 +1,893 @@
+* NGSPICE file created from herald_flat.ext - technology: ihp-sg13cmos5l
+
+.subckt herald_flat n[0] n[1] n[2] n[3] n[4] n[5] n[6] n[7] n[8] n[9] n[10] n[11]
++ n[12] n[13] n[14] s[7] s[6] s[5] s[4] s[3] s[2] s[1] s[0] en VPWR VGND
+X0 VGND sg13cmos5l_buf_1_10.A a_5232_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X1 sg13cmos5l_buf_1_14.A sg13cmos5l_buf_1_0.A a_580_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X2 a_8612_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X3 sg13cmos5l_buf_1_14.A en a_548_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X4 sg13cmos5l_buf_1_2.A sg13cmos5l_buf_1_3.A a_3428_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X5 sg13cmos5l_buf_1_9.A sg13cmos5l_buf_1_10.A a_6340_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X6 VPWR sg13cmos5l_buf_1_11.A a_4080_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X7 a_796_620# a_1008_620# VGND rppd l=0.5u w=3u
+X8 VGND a_530_2040# a_440_2180# VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X9 a_440_2180# a_530_2040# VGND VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X10 a_534_3390# a_534_3390# VGND VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.85p ps=5.68u w=2.5u l=0.2u
+X11 sg13cmos5l_buf_1_9.A VPWR a_6308_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X12 VGND a_2466_2040# a_610_350# VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X13 a_5670_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X14 a_8550_4250# VPWR a_8808_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X15 a_2472_4250# sg13cmos5l_buf_1_2.A sg13cmos5l_buf_1_1.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X16 n[9] a_6960_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X17 sg13cmos5l_buf_1_12.A VPWR a_2852_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X18 a_440_2180# a_530_2040# VGND VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X19 a_1124_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X20 VGND sg13cmos5l_buf_1_8.A a_7536_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X21 n[1] a_1776_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X22 a_1062_4250# VPWR a_1320_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X23 a_1644_620# a_1856_620# VGND rppd l=0.5u w=3u
+X24 a_1220_620# a_1432_620# VGND rppd l=0.5u w=3u
+X25 n[0] a_624_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X26 VGND sg13cmos5l_buf_1_2.A a_3504_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X27 sg13cmos5l_buf_1_4.A sg13cmos5l_buf_1_5.A a_5732_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X28 sg13cmos5l_buf_1_7.A VPWR a_8612_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X29 VPWR a_2466_2040# VGND rppd l=15u w=2u
+X30 a_2852_4960# sg13cmos5l_buf_1_13.A sg13cmos5l_buf_1_12.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X31 n[5] a_6384_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X32 a_8036_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X33 sg13cmos5l_buf_1_10.A VPWR a_5156_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X34 VPWR sg13cmos5l_buf_1_1.A a_2352_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X35 VGND a_534_3390# a_7398_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X36 n[2] a_2928_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X37 VPWR a_440_2180# a_2852_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X38 n[4] a_5232_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X39 VGND sg13cmos5l_buf_1_4.A a_5808_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X40 a_8612_4960# sg13cmos5l_buf_1_8.A sg13cmos5l_buf_1_7.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X41 VGND a_530_2040# a_440_2180# VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X42 VGND a_530_2040# a_440_2180# VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X43 a_5156_4960# sg13cmos5l_buf_1_11.A sg13cmos5l_buf_1_10.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X44 n[7] a_8688_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X45 a_8232_4250# sg13cmos5l_buf_1_7.A sg13cmos5l_buf_1_6.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X46 sg13cmos5l_buf_1_5.A sg13cmos5l_buf_1_6.A a_6916_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X47 VPWR sg13cmos5l_buf_1_3.A a_4656_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X48 a_1124_4960# sg13cmos5l_buf_1_1.A sg13cmos5l_buf_1_0.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X49 VPWR a_440_2180# a_8612_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X50 a_486_4250# en a_744_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X51 a_4200_4250# sg13cmos5l_buf_1_12.A sg13cmos5l_buf_1_11.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X52 VGND a_534_3390# VGND VGND sg13_lv_nmos ad=1.14p pd=6.38u as=0.11989n ps=0.82434m w=6u l=5u
+X53 a_3942_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X54 n[6] a_7536_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X55 VPWR a_440_2180# a_5156_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X56 sg13cmos5l_buf_1_2.A VPWR a_3428_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X57 a_2790_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X58 a_6822_4250# VPWR a_7080_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X59 n[14] a_1200_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X60 a_1700_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X61 VGND a_534_3390# a_2214_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X62 n[12] a_3504_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X63 VPWR a_440_2180# a_1124_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X64 a_1638_4250# VPWR a_1896_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X65 a_2790_4250# VPWR a_3048_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X66 a_744_4250# sg13cmos5l_buf_1_0.A sg13cmos5l_buf_1_14.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X67 a_3428_4960# sg13cmos5l_buf_1_3.A sg13cmos5l_buf_1_2.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X68 a_2884_4250# VPWR a_2790_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X69 a_4036_4250# VPWR a_3942_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X70 a_610_350# a_796_620# VGND rppd l=0.5u w=3u
+X71 a_6504_4250# sg13cmos5l_buf_1_10.A sg13cmos5l_buf_1_9.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X72 VPWR sg13cmos5l_buf_1_12.A a_2928_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X73 n[8] a_8112_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X74 sg13cmos5l_buf_1_5.A VPWR a_6884_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X75 a_440_2180# a_530_2040# VGND VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X76 a_5156_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X77 sg13cmos5l_buf_1_13.A sg13cmos5l_buf_1_14.A a_1732_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X78 n[10] a_5808_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X79 VPWR a_440_2180# a_3428_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X80 sg13cmos5l_buf_1_13.A VPWR a_1700_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X81 a_5094_4250# VPWR a_5352_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X82 VGND a_530_2040# a_440_2180# VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X83 VPWR a_440_2180# VPWR VPWR sg13_lv_pmos ad=2.04p pd=12.68u as=61.0052p ps=0.5634m w=6u l=5u
+X84 a_796_620# s[6] a_530_2040# VGND sg13_lv_nmos ad=0.21p pd=1.9u as=0.12p ps=1u w=0.6u l=0.13u
+X85 a_2214_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X86 VGND sg13cmos5l_buf_1_11.A a_4080_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X87 a_5732_4960# sg13cmos5l_buf_1_5.A sg13cmos5l_buf_1_4.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X88 a_6884_4960# sg13cmos5l_buf_1_6.A sg13cmos5l_buf_1_5.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X89 a_6340_4250# VPWR a_6246_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X90 VPWR sg13cmos5l_buf_1_9.A a_6384_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X91 sg13cmos5l_buf_1_7.A sg13cmos5l_buf_1_8.A a_8644_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X92 n[9] a_6960_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X93 a_7460_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X94 a_1700_4960# sg13cmos5l_buf_1_14.A sg13cmos5l_buf_1_13.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X95 sg13cmos5l_buf_1_1.A sg13cmos5l_buf_1_2.A a_2276_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X96 a_2308_4250# VPWR a_2214_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X97 a_4776_4250# sg13cmos5l_buf_1_4.A sg13cmos5l_buf_1_3.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X98 sg13cmos5l_buf_1_10.A sg13cmos5l_buf_1_11.A a_5188_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X99 VPWR a_440_2180# a_6884_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X100 VGND a_534_3390# a_7974_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X101 a_4518_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X102 a_3428_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X103 VPWR a_440_2180# a_5732_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X104 a_2068_620# s[0] a_530_2040# VGND sg13_lv_nmos ad=0.21p pd=1.9u as=0.12p ps=1u w=0.6u l=0.13u
+X105 n[1] a_1776_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X106 sg13cmos5l_buf_1_0.A sg13cmos5l_buf_1_1.A a_1156_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X107 VGND a_534_3390# a_3942_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X108 a_8644_4250# VPWR a_8550_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X109 VPWR a_440_2180# a_1700_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X110 a_3366_4250# VPWR a_3624_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X111 a_440_2180# a_530_2040# VGND VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X112 VPWR sg13cmos5l_buf_1_7.A a_8688_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X113 a_4612_4250# VPWR a_4518_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X114 VGND sg13cmos5l_buf_1_1.A a_2352_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X115 sg13cmos5l_buf_1_3.A sg13cmos5l_buf_1_4.A a_4580_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X116 a_2068_620# a_2466_2040# VGND rppd l=6.4u w=2u
+X117 VGND a_534_3390# a_486_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X118 sg13cmos5l_buf_1_8.A sg13cmos5l_buf_1_9.A a_7492_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X119 a_534_3390# a_440_2180# VPWR VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X120 sg13cmos5l_buf_1_8.A VPWR a_7460_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X121 a_6822_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X122 a_5732_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X123 VPWR sg13cmos5l_buf_1_0.A a_1200_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X124 n[4] a_5232_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X125 sg13cmos5l_buf_1_2.A sg13cmos5l_buf_1_3.A a_3460_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X126 VGND a_534_3390# a_6246_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X127 a_5670_4250# VPWR a_5928_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X128 n[3] a_4080_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X129 a_2214_4250# VPWR a_2472_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X130 VGND a_534_3390# VGND VGND sg13_lv_nmos ad=1.14p pd=6.38u as=0 ps=0 w=6u l=5u
+X131 a_8068_4250# VPWR a_7974_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X132 VGND sg13cmos5l_buf_1_3.A a_4656_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X133 a_7460_4960# sg13cmos5l_buf_1_9.A sg13cmos5l_buf_1_8.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X134 sg13cmos5l_buf_1_6.A sg13cmos5l_buf_1_7.A a_8036_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X135 VPWR sg13cmos5l_buf_1_6.A a_8112_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X136 a_486_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X137 n[6] a_7536_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X138 VPWR a_440_2180# a_440_2180# VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X139 sg13cmos5l_buf_1_12.A sg13cmos5l_buf_1_13.A a_2852_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X140 sg13cmos5l_buf_1_11.A sg13cmos5l_buf_1_12.A a_4004_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X141 a_440_2180# a_530_2040# VGND VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X142 sg13cmos5l_buf_1_4.A sg13cmos5l_buf_1_5.A a_5764_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X143 VGND a_530_2040# a_440_2180# VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X144 VPWR a_440_2180# a_7460_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X145 VGND a_530_2040# a_440_2180# VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X146 a_6246_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X147 n[12] a_3504_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X148 a_3048_4250# sg13cmos5l_buf_1_13.A sg13cmos5l_buf_1_12.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X149 a_530_2040# s[7] a_610_350# VGND sg13_lv_nmos ad=0.12p pd=1u as=0.21p ps=1.9u w=0.6u l=0.13u
+X150 sg13cmos5l_buf_1_1.A VPWR a_2276_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X151 sg13cmos5l_buf_1_14.A sg13cmos5l_buf_1_0.A a_548_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X152 a_580_4250# en a_486_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X153 VGND a_534_3390# a_4518_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X154 VPWR a_440_2180# VPWR VPWR sg13_lv_pmos ad=1.14p pd=6.38u as=0 ps=0 w=6u l=5u
+X155 a_1008_620# a_1220_620# VGND rppd l=0.5u w=3u
+X156 VPWR sg13cmos5l_buf_1_14.A a_624_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X157 n[13] a_2352_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X158 VGND sg13cmos5l_buf_1_12.A a_2928_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X159 sg13cmos5l_buf_1_9.A sg13cmos5l_buf_1_10.A a_6308_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X160 a_1432_620# a_1644_620# VGND rppd l=0.5u w=3u
+X161 VPWR sg13cmos5l_buf_1_5.A a_6960_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X162 a_1856_620# a_2068_620# VGND rppd l=0.5u w=3u
+X163 a_8808_4250# sg13cmos5l_buf_1_8.A sg13cmos5l_buf_1_7.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X164 a_1732_4250# VPWR a_1638_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X165 a_8550_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X166 a_2276_4960# sg13cmos5l_buf_1_2.A sg13cmos5l_buf_1_1.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X167 n[10] a_5808_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X168 a_5352_4250# sg13cmos5l_buf_1_11.A sg13cmos5l_buf_1_10.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X169 VPWR sg13cmos5l_buf_1_13.A a_1776_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X170 a_4004_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X171 sg13cmos5l_buf_1_4.A VPWR a_5732_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X172 a_1220_620# s[4] a_530_2040# VGND sg13_lv_nmos ad=0.21p pd=1.9u as=0.12p ps=1u w=0.6u l=0.13u
+X173 a_2852_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X174 a_1644_620# s[2] a_530_2040# VGND sg13_lv_nmos ad=0.21p pd=1.9u as=0.12p ps=1u w=0.6u l=0.13u
+X175 a_7398_4250# VPWR a_7656_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X176 a_1320_4250# sg13cmos5l_buf_1_1.A sg13cmos5l_buf_1_0.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X177 a_440_2180# a_530_2040# VGND VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X178 VGND a_530_2040# a_440_2180# VGND sg13_lv_nmos ad=0.95p pd=5.38u as=2.25p ps=10.9u w=5u l=0.5u
+X179 n[11] a_4656_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X180 VPWR a_440_2180# a_2276_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X181 a_3942_4250# VPWR a_4200_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X182 a_1062_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X183 VGND sg13cmos5l_buf_1_9.A a_6384_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X184 VGND a_530_2040# a_440_2180# VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X185 a_440_2180# a_530_2040# VGND VGND sg13_lv_nmos ad=1.15p pd=10.46u as=0.95p ps=5.38u w=5u l=0.5u
+X186 sg13cmos5l_buf_1_6.A VPWR a_8036_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X187 VPWR sg13cmos5l_buf_1_10.A a_5232_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X188 a_1156_4250# VPWR a_1062_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X189 a_3624_4250# sg13cmos5l_buf_1_3.A sg13cmos5l_buf_1_2.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X190 a_7974_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X191 sg13cmos5l_buf_1_11.A VPWR a_4004_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X192 VGND sg13cmos5l_buf_1_7.A a_8688_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X193 a_2276_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X194 VGND a_534_3390# a_2790_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X195 a_8036_4960# sg13cmos5l_buf_1_7.A sg13cmos5l_buf_1_6.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X196 sg13cmos5l_buf_1_5.A sg13cmos5l_buf_1_6.A a_6884_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X197 a_6916_4250# VPWR a_6822_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X198 VPWR sg13cmos5l_buf_1_8.A a_7536_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X199 a_440_2180# a_530_2040# VGND VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X200 VGND sg13cmos5l_buf_1_0.A a_1200_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X201 a_4004_4960# sg13cmos5l_buf_1_12.A sg13cmos5l_buf_1_11.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X202 a_3460_4250# VPWR a_3366_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X203 a_5928_4250# sg13cmos5l_buf_1_5.A sg13cmos5l_buf_1_4.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X204 a_7080_4250# sg13cmos5l_buf_1_6.A sg13cmos5l_buf_1_5.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X205 VPWR sg13cmos5l_buf_1_2.A a_3504_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X206 a_440_2180# a_530_2040# VGND VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X207 n[0] a_624_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X208 n[3] a_4080_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X209 a_4580_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X210 VPWR a_440_2180# a_8036_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X211 a_440_2180# a_530_2040# VGND VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X212 VGND a_534_3390# a_8550_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X213 sg13cmos5l_buf_1_1.A sg13cmos5l_buf_1_2.A a_2308_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X214 a_1896_4250# sg13cmos5l_buf_1_14.A sg13cmos5l_buf_1_13.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X215 VGND a_534_3390# a_5094_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X216 n[5] a_6384_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X217 VPWR a_440_2180# a_4004_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X218 a_548_4960# sg13cmos5l_buf_1_0.A sg13cmos5l_buf_1_14.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X219 a_4518_4250# VPWR a_4776_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X220 a_1638_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X221 VGND sg13cmos5l_buf_1_6.A a_8112_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X222 VPWR a_440_2180# VPWR VPWR sg13_lv_pmos ad=1.14p pd=6.38u as=0 ps=0 w=6u l=5u
+X223 n[2] a_2928_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X224 a_5764_4250# VPWR a_5670_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X225 VGND a_534_3390# a_1062_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X226 a_6308_4960# sg13cmos5l_buf_1_10.A sg13cmos5l_buf_1_9.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X227 VPWR sg13cmos5l_buf_1_4.A a_5808_6700# VPWR sg13_lv_pmos ad=0.2114p pd=1.54u as=0.2856p ps=2.36u w=0.84u l=0.13u
+X228 VPWR a_440_2180# a_548_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X229 a_6884_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X230 sg13cmos5l_buf_1_13.A sg13cmos5l_buf_1_14.A a_1700_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X231 sg13cmos5l_buf_1_3.A sg13cmos5l_buf_1_4.A a_4612_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X232 a_530_2040# s[1] a_1856_620# VGND sg13_lv_nmos ad=0.12p pd=1u as=0.21p ps=1.9u w=0.6u l=0.13u
+X233 n[7] a_8688_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X234 VPWR a_440_2180# a_6308_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X235 sg13cmos5l_buf_1_3.A VPWR a_4580_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X236 a_7974_4250# VPWR a_8232_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X237 a_5094_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X238 VGND sg13cmos5l_buf_1_14.A a_624_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X239 n[13] a_2352_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X240 sg13cmos5l_buf_1_0.A VPWR a_1124_4960# VPWR sg13_lv_pmos ad=0.136p pd=1.48u as=0.188p ps=1.43u w=0.4u l=0.13u
+X241 VGND a_530_2040# a_440_2180# VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X242 VGND a_534_3390# a_3366_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X243 a_530_2040# s[3] a_1432_620# VGND sg13_lv_nmos ad=0.12p pd=1u as=0.21p ps=1.9u w=0.6u l=0.13u
+X244 a_530_2040# s[5] a_1008_620# VGND sg13_lv_nmos ad=0.12p pd=1u as=0.21p ps=1.9u w=0.6u l=0.13u
+X245 VGND sg13cmos5l_buf_1_5.A a_6960_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X246 a_610_350# a_2466_2040# VGND VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X247 VGND a_530_2040# a_440_2180# VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X248 n[14] a_1200_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X249 sg13cmos5l_buf_1_7.A sg13cmos5l_buf_1_8.A a_8612_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X250 VGND a_534_3390# VGND VGND sg13_lv_nmos ad=2.04p pd=12.68u as=0 ps=0 w=6u l=5u
+X251 VGND a_530_2040# a_440_2180# VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X252 a_440_2180# a_530_2040# VGND VGND sg13_lv_nmos ad=0.95p pd=5.38u as=0.95p ps=5.38u w=5u l=0.5u
+X253 VGND sg13cmos5l_buf_1_13.A a_1776_6700# VGND sg13_lv_nmos ad=0.14875p pd=1.16u as=0.187p ps=1.78u w=0.55u l=0.13u
+X254 a_548_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X255 a_4580_4960# sg13cmos5l_buf_1_4.A sg13cmos5l_buf_1_3.A VPWR sg13_lv_pmos ad=0.188p pd=1.43u as=0.19p ps=1.38u w=1u l=0.13u
+X256 sg13cmos5l_buf_1_10.A sg13cmos5l_buf_1_11.A a_5156_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X257 a_5188_4250# VPWR a_5094_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+X258 sg13cmos5l_buf_1_6.A sg13cmos5l_buf_1_7.A a_8068_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X259 a_7656_4250# sg13cmos5l_buf_1_9.A sg13cmos5l_buf_1_8.A VGND sg13_lv_nmos ad=63f pd=0.88u as=0.133p ps=1.08u w=0.7u l=0.13u
+X260 a_7398_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X261 n[11] a_4656_6700# VGND VGND sg13_lv_nmos ad=0.2886p pd=2.26u as=0.14875p ps=1.16u w=0.74u l=0.13u
+X262 a_6308_4960# a_440_2180# VPWR VPWR sg13_lv_pmos ad=0.95p pd=5.38u as=1.7p ps=10.68u w=5u l=0.2u
+X263 sg13cmos5l_buf_1_0.A sg13cmos5l_buf_1_1.A a_1124_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X264 sg13cmos5l_buf_1_12.A sg13cmos5l_buf_1_13.A a_2884_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X265 sg13cmos5l_buf_1_11.A sg13cmos5l_buf_1_12.A a_4036_4250# VGND sg13_lv_nmos ad=0.133p pd=1.08u as=63f ps=0.88u w=0.7u l=0.13u
+X266 VGND a_534_3390# a_6822_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X267 n[8] a_8112_6700# VPWR VPWR sg13_lv_pmos ad=0.42p pd=2.99u as=0.2114p ps=1.54u w=1.12u l=0.13u
+X268 VGND a_534_3390# a_5670_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X269 a_3366_4250# a_534_3390# VGND VGND sg13_lv_nmos ad=0.475p pd=2.88u as=0.85p ps=5.68u w=2.5u l=0.2u
+X270 VPWR a_440_2180# a_4580_4960# VPWR sg13_lv_pmos ad=1.7p pd=10.68u as=0.95p ps=5.38u w=5u l=0.2u
+X271 a_6246_4250# VPWR a_6504_4250# VGND sg13_lv_nmos ad=0.238p pd=2.08u as=63f ps=0.88u w=0.7u l=0.13u
+X272 sg13cmos5l_buf_1_8.A sg13cmos5l_buf_1_9.A a_7460_4960# VPWR sg13_lv_pmos ad=0.19p pd=1.38u as=0.34p ps=2.68u w=1u l=0.13u
+X273 VGND a_534_3390# a_1638_4250# VGND sg13_lv_nmos ad=0.85p pd=5.68u as=0.475p ps=2.88u w=2.5u l=0.2u
+X274 a_7492_4250# VPWR a_7398_4250# VGND sg13_lv_nmos ad=63f pd=0.88u as=0.238p ps=2.08u w=0.7u l=0.13u
+C0 a_624_6700# sg13cmos5l_buf_1_14.A 0.31984f
+C1 a_624_6700# a_432_6786# 0.01225f
+C2 a_624_6700# a_1008_6786# 0.03259f
+C3 a_624_6700# a_440_2180# 0.01019f
+C4 a_624_6700# VPWR 0.25448f
+C5 a_624_6700# n[0] 0.2869f
+C6 sg13cmos5l_buf_1_14.A a_432_6786# 0.0633f
+C7 sg13cmos5l_buf_1_14.A sg13cmos5l_buf_1_0.A 1.26177f
+C8 sg13cmos5l_buf_1_14.A sg13cmos5l_buf_1_13.A 0.17145f
+C9 sg13cmos5l_buf_1_14.A sg13cmos5l_buf_1_1.A 0.76429f
+C10 sg13cmos5l_buf_1_14.A a_440_2180# 0.05875f
+C11 sg13cmos5l_buf_1_14.A a_548_4960# 0.41416f
+C12 sg13cmos5l_buf_1_14.A a_1124_4960# 0.01963f
+C13 sg13cmos5l_buf_1_14.A a_1700_4960# 0.03043f
+C14 sg13cmos5l_buf_1_14.A a_486_4250# 0.1296f
+C15 sg13cmos5l_buf_1_14.A a_1638_4250# 0.02872f
+C16 sg13cmos5l_buf_1_14.A VPWR 1.17463f
+C17 sg13cmos5l_buf_1_14.A en 0.32022f
+C18 a_432_6786# VPWR 0.12793f
+C19 a_1200_6700# sg13cmos5l_buf_1_0.A 0.31984f
+C20 a_1200_6700# a_1008_6786# 0.01225f
+C21 a_1200_6700# a_1584_6786# 0.03259f
+C22 a_1200_6700# a_440_2180# 0.01019f
+C23 a_1200_6700# VPWR 0.25513f
+C24 a_1200_6700# n[0] 0.04995f
+C25 a_1200_6700# n[14] 0.2869f
+C26 sg13cmos5l_buf_1_0.A a_1008_6786# 0.0633f
+C27 sg13cmos5l_buf_1_0.A sg13cmos5l_buf_1_13.A 0.32597f
+C28 sg13cmos5l_buf_1_0.A sg13cmos5l_buf_1_1.A 0.25675f
+C29 sg13cmos5l_buf_1_0.A a_440_2180# 0.067f
+C30 sg13cmos5l_buf_1_0.A a_548_4960# 0.03402f
+C31 sg13cmos5l_buf_1_0.A a_1124_4960# 0.41427f
+C32 sg13cmos5l_buf_1_0.A a_1700_4960# 0.01945f
+C33 sg13cmos5l_buf_1_0.A a_486_4250# 0.0377f
+C34 sg13cmos5l_buf_1_0.A a_1062_4250# 0.1387f
+C35 sg13cmos5l_buf_1_0.A VPWR 0.8648f
+C36 sg13cmos5l_buf_1_0.A n[0] 0.01423f
+C37 sg13cmos5l_buf_1_0.A en 0.42268f
+C38 a_1008_6786# a_440_2180# 0.01628f
+C39 a_1008_6786# VPWR 0.13254f
+C40 a_1008_6786# n[0] 0.02116f
+C41 a_1776_6700# sg13cmos5l_buf_1_13.A 0.31984f
+C42 a_1776_6700# a_1584_6786# 0.01225f
+C43 a_1776_6700# a_2160_6786# 0.03259f
+C44 a_1776_6700# a_440_2180# 0.01019f
+C45 a_1776_6700# VPWR 0.25513f
+C46 a_1776_6700# n[14] 0.04995f
+C47 a_1776_6700# n[1] 0.2869f
+C48 sg13cmos5l_buf_1_13.A a_1584_6786# 0.0633f
+C49 sg13cmos5l_buf_1_13.A sg13cmos5l_buf_1_1.A 0.57931f
+C50 sg13cmos5l_buf_1_13.A sg13cmos5l_buf_1_12.A 0.168f
+C51 sg13cmos5l_buf_1_13.A sg13cmos5l_buf_1_2.A 0.76208f
+C52 sg13cmos5l_buf_1_13.A a_440_2180# 0.06683f
+C53 sg13cmos5l_buf_1_13.A a_1700_4960# 0.41412f
+C54 sg13cmos5l_buf_1_13.A a_2276_4960# 0.0196f
+C55 sg13cmos5l_buf_1_13.A a_2852_4960# 0.0302f
+C56 sg13cmos5l_buf_1_13.A a_1638_4250# 0.1387f
+C57 sg13cmos5l_buf_1_13.A a_2214_4250# 0.01695f
+C58 sg13cmos5l_buf_1_13.A a_2790_4250# 0.0325f
+C59 sg13cmos5l_buf_1_13.A VPWR 1.36505f
+C60 sg13cmos5l_buf_1_13.A n[14] 0.01423f
+C61 a_1584_6786# a_440_2180# 0.01628f
+C62 a_1584_6786# VPWR 0.13254f
+C63 a_1584_6786# n[14] 0.02116f
+C64 a_2352_6700# sg13cmos5l_buf_1_1.A 0.31984f
+C65 a_2352_6700# a_2160_6786# 0.01225f
+C66 a_2352_6700# a_2736_6786# 0.03259f
+C67 a_2352_6700# a_440_2180# 0.01019f
+C68 a_2352_6700# VPWR 0.25513f
+C69 a_2352_6700# n[1] 0.04995f
+C70 a_2352_6700# n[13] 0.2869f
+C71 sg13cmos5l_buf_1_1.A a_2160_6786# 0.0633f
+C72 sg13cmos5l_buf_1_1.A sg13cmos5l_buf_1_12.A 0.30552f
+C73 sg13cmos5l_buf_1_1.A sg13cmos5l_buf_1_2.A 0.37741f
+C74 sg13cmos5l_buf_1_1.A a_440_2180# 0.06767f
+C75 sg13cmos5l_buf_1_1.A a_1124_4960# 0.03593f
+C76 sg13cmos5l_buf_1_1.A a_2276_4960# 0.41443f
+C77 sg13cmos5l_buf_1_1.A a_2852_4960# 0.01945f
+C78 sg13cmos5l_buf_1_1.A a_1062_4250# 0.02501f
+C79 sg13cmos5l_buf_1_1.A a_2214_4250# 0.12879f
+C80 sg13cmos5l_buf_1_1.A VPWR 1.79975f
+C81 sg13cmos5l_buf_1_1.A n[1] 0.01423f
+C82 sg13cmos5l_buf_1_1.A en 0.08619f
+C83 a_2160_6786# a_440_2180# 0.01628f
+C84 a_2160_6786# VPWR 0.13254f
+C85 a_2160_6786# n[1] 0.02116f
+C86 a_2928_6700# sg13cmos5l_buf_1_12.A 0.31984f
+C87 a_2928_6700# a_2736_6786# 0.01225f
+C88 a_2928_6700# a_3312_6786# 0.03259f
+C89 a_2928_6700# a_440_2180# 0.01019f
+C90 a_2928_6700# VPWR 0.25513f
+C91 a_2928_6700# n[13] 0.04995f
+C92 a_2928_6700# n[2] 0.2869f
+C93 sg13cmos5l_buf_1_12.A a_2736_6786# 0.0633f
+C94 sg13cmos5l_buf_1_12.A sg13cmos5l_buf_1_2.A 1.09018f
+C95 sg13cmos5l_buf_1_12.A sg13cmos5l_buf_1_11.A 0.21631f
+C96 sg13cmos5l_buf_1_12.A sg13cmos5l_buf_1_3.A 0.23957f
+C97 sg13cmos5l_buf_1_12.A a_440_2180# 0.06685f
+C98 sg13cmos5l_buf_1_12.A a_2852_4960# 0.4142f
+C99 sg13cmos5l_buf_1_12.A a_3428_4960# 0.01976f
+C100 sg13cmos5l_buf_1_12.A a_4004_4960# 0.03113f
+C101 sg13cmos5l_buf_1_12.A a_2790_4250# 0.12877f
+C102 sg13cmos5l_buf_1_12.A a_3942_4250# 0.02468f
+C103 sg13cmos5l_buf_1_12.A VPWR 1.8688f
+C104 sg13cmos5l_buf_1_12.A n[13] 0.01423f
+C105 a_2736_6786# a_440_2180# 0.01628f
+C106 a_2736_6786# VPWR 0.13254f
+C107 a_2736_6786# n[13] 0.02116f
+C108 a_3504_6700# sg13cmos5l_buf_1_2.A 0.31984f
+C109 a_3504_6700# a_3312_6786# 0.01225f
+C110 a_3504_6700# a_3888_6786# 0.03259f
+C111 a_3504_6700# a_440_2180# 0.01019f
+C112 a_3504_6700# VPWR 0.25513f
+C113 a_3504_6700# n[2] 0.04995f
+C114 a_3504_6700# n[12] 0.2869f
+C115 sg13cmos5l_buf_1_2.A a_3312_6786# 0.0633f
+C116 sg13cmos5l_buf_1_2.A sg13cmos5l_buf_1_11.A 0.31585f
+C117 sg13cmos5l_buf_1_2.A sg13cmos5l_buf_1_3.A 0.3982f
+C118 sg13cmos5l_buf_1_2.A a_440_2180# 0.06685f
+C119 sg13cmos5l_buf_1_2.A a_2276_4960# 0.03051f
+C120 sg13cmos5l_buf_1_2.A a_3428_4960# 0.4143f
+C121 sg13cmos5l_buf_1_2.A a_4004_4960# 0.01945f
+C122 sg13cmos5l_buf_1_2.A a_2214_4250# 0.02574f
+C123 sg13cmos5l_buf_1_2.A a_3366_4250# 0.13213f
+C124 sg13cmos5l_buf_1_2.A VPWR 1.50022f
+C125 sg13cmos5l_buf_1_2.A n[2] 0.01423f
+C126 a_3312_6786# a_440_2180# 0.01628f
+C127 a_3312_6786# VPWR 0.13254f
+C128 a_3312_6786# n[2] 0.02116f
+C129 a_4080_6700# sg13cmos5l_buf_1_11.A 0.31984f
+C130 a_4080_6700# a_3888_6786# 0.01225f
+C131 a_4080_6700# a_4464_6786# 0.03259f
+C132 a_4080_6700# a_440_2180# 0.01019f
+C133 a_4080_6700# VPWR 0.25513f
+C134 a_4080_6700# n[12] 0.04995f
+C135 a_4080_6700# n[3] 0.2869f
+C136 sg13cmos5l_buf_1_11.A a_3888_6786# 0.0633f
+C137 sg13cmos5l_buf_1_11.A sg13cmos5l_buf_1_3.A 1.09559f
+C138 sg13cmos5l_buf_1_11.A sg13cmos5l_buf_1_10.A 0.17145f
+C139 sg13cmos5l_buf_1_11.A sg13cmos5l_buf_1_4.A 0.76419f
+C140 sg13cmos5l_buf_1_11.A a_440_2180# 0.06684f
+C141 sg13cmos5l_buf_1_11.A a_4004_4960# 0.41416f
+C142 sg13cmos5l_buf_1_11.A a_4580_4960# 0.01963f
+C143 sg13cmos5l_buf_1_11.A a_5156_4960# 0.03043f
+C144 sg13cmos5l_buf_1_11.A a_3942_4250# 0.1296f
+C145 sg13cmos5l_buf_1_11.A a_5094_4250# 0.02872f
+C146 sg13cmos5l_buf_1_11.A VPWR 1.47931f
+C147 sg13cmos5l_buf_1_11.A n[12] 0.01423f
+C148 a_3888_6786# a_440_2180# 0.01628f
+C149 a_3888_6786# VPWR 0.13254f
+C150 a_3888_6786# n[12] 0.02116f
+C151 a_4656_6700# sg13cmos5l_buf_1_3.A 0.31984f
+C152 a_4656_6700# a_4464_6786# 0.01225f
+C153 a_4656_6700# a_5040_6786# 0.03259f
+C154 a_4656_6700# a_440_2180# 0.01019f
+C155 a_4656_6700# VPWR 0.25513f
+C156 a_4656_6700# n[3] 0.04995f
+C157 a_4656_6700# n[11] 0.2869f
+C158 sg13cmos5l_buf_1_3.A a_4464_6786# 0.0633f
+C159 sg13cmos5l_buf_1_3.A sg13cmos5l_buf_1_10.A 0.32597f
+C160 sg13cmos5l_buf_1_3.A sg13cmos5l_buf_1_4.A 0.24357f
+C161 sg13cmos5l_buf_1_3.A a_440_2180# 0.06683f
+C162 sg13cmos5l_buf_1_3.A a_3428_4960# 0.03027f
+C163 sg13cmos5l_buf_1_3.A a_4580_4960# 0.4142f
+C164 sg13cmos5l_buf_1_3.A a_5156_4960# 0.01945f
+C165 sg13cmos5l_buf_1_3.A a_3366_4250# 0.0377f
+C166 sg13cmos5l_buf_1_3.A a_3942_4250# 0.01695f
+C167 sg13cmos5l_buf_1_3.A a_4518_4250# 0.1387f
+C168 sg13cmos5l_buf_1_3.A VPWR 1.36942f
+C169 sg13cmos5l_buf_1_3.A n[3] 0.01423f
+C170 a_4464_6786# a_440_2180# 0.01628f
+C171 a_4464_6786# VPWR 0.13254f
+C172 a_4464_6786# n[3] 0.02116f
+C173 a_5232_6700# sg13cmos5l_buf_1_10.A 0.31984f
+C174 a_5232_6700# a_5040_6786# 0.01225f
+C175 a_5232_6700# a_5616_6786# 0.03259f
+C176 a_5232_6700# a_440_2180# 0.01019f
+C177 a_5232_6700# VPWR 0.25513f
+C178 a_5232_6700# n[11] 0.04995f
+C179 a_5232_6700# n[4] 0.2869f
+C180 sg13cmos5l_buf_1_10.A a_5040_6786# 0.0633f
+C181 sg13cmos5l_buf_1_10.A sg13cmos5l_buf_1_4.A 0.57921f
+C182 sg13cmos5l_buf_1_10.A sg13cmos5l_buf_1_9.A 0.168f
+C183 sg13cmos5l_buf_1_10.A sg13cmos5l_buf_1_5.A 0.76208f
+C184 sg13cmos5l_buf_1_10.A a_440_2180# 0.06683f
+C185 sg13cmos5l_buf_1_10.A a_5156_4960# 0.41412f
+C186 sg13cmos5l_buf_1_10.A a_5732_4960# 0.0196f
+C187 sg13cmos5l_buf_1_10.A a_6308_4960# 0.0302f
+C188 sg13cmos5l_buf_1_10.A a_5094_4250# 0.1387f
+C189 sg13cmos5l_buf_1_10.A a_5670_4250# 0.01695f
+C190 sg13cmos5l_buf_1_10.A a_6246_4250# 0.0325f
+C191 sg13cmos5l_buf_1_10.A VPWR 1.36434f
+C192 sg13cmos5l_buf_1_10.A n[11] 0.01423f
+C193 a_5040_6786# a_440_2180# 0.01628f
+C194 a_5040_6786# VPWR 0.13254f
+C195 a_5040_6786# n[11] 0.02116f
+C196 a_5808_6700# sg13cmos5l_buf_1_4.A 0.31984f
+C197 a_5808_6700# a_5616_6786# 0.01225f
+C198 a_5808_6700# a_6192_6786# 0.03259f
+C199 a_5808_6700# a_440_2180# 0.01019f
+C200 a_5808_6700# VPWR 0.25513f
+C201 a_5808_6700# n[4] 0.04995f
+C202 a_5808_6700# n[10] 0.2869f
+C203 sg13cmos5l_buf_1_4.A a_5616_6786# 0.0633f
+C204 sg13cmos5l_buf_1_4.A sg13cmos5l_buf_1_9.A 0.30552f
+C205 sg13cmos5l_buf_1_4.A sg13cmos5l_buf_1_5.A 0.37741f
+C206 sg13cmos5l_buf_1_4.A a_440_2180# 0.06687f
+C207 sg13cmos5l_buf_1_4.A a_4580_4960# 0.03127f
+C208 sg13cmos5l_buf_1_4.A a_5732_4960# 0.41443f
+C209 sg13cmos5l_buf_1_4.A a_6308_4960# 0.01945f
+C210 sg13cmos5l_buf_1_4.A a_4518_4250# 0.02501f
+C211 sg13cmos5l_buf_1_4.A a_5670_4250# 0.12879f
+C212 sg13cmos5l_buf_1_4.A VPWR 1.97176f
+C213 sg13cmos5l_buf_1_4.A n[4] 0.01423f
+C214 a_5616_6786# a_440_2180# 0.01628f
+C215 a_5616_6786# VPWR 0.13254f
+C216 a_5616_6786# n[4] 0.02116f
+C217 a_6384_6700# sg13cmos5l_buf_1_9.A 0.31984f
+C218 a_6384_6700# a_6192_6786# 0.01225f
+C219 a_6384_6700# a_6768_6786# 0.03259f
+C220 a_6384_6700# a_440_2180# 0.01019f
+C221 a_6384_6700# VPWR 0.25513f
+C222 a_6384_6700# n[10] 0.04995f
+C223 a_6384_6700# n[5] 0.2869f
+C224 sg13cmos5l_buf_1_9.A a_6192_6786# 0.0633f
+C225 sg13cmos5l_buf_1_9.A sg13cmos5l_buf_1_5.A 1.09018f
+C226 sg13cmos5l_buf_1_9.A sg13cmos5l_buf_1_8.A 0.21631f
+C227 sg13cmos5l_buf_1_9.A sg13cmos5l_buf_1_6.A 0.23957f
+C228 sg13cmos5l_buf_1_9.A a_440_2180# 0.06715f
+C229 sg13cmos5l_buf_1_9.A a_6308_4960# 0.4142f
+C230 sg13cmos5l_buf_1_9.A a_6884_4960# 0.01976f
+C231 sg13cmos5l_buf_1_9.A a_7460_4960# 0.03113f
+C232 sg13cmos5l_buf_1_9.A a_6246_4250# 0.12877f
+C233 sg13cmos5l_buf_1_9.A a_7398_4250# 0.02468f
+C234 sg13cmos5l_buf_1_9.A VPWR 1.8688f
+C235 sg13cmos5l_buf_1_9.A n[10] 0.01423f
+C236 a_6192_6786# a_440_2180# 0.01628f
+C237 a_6192_6786# VPWR 0.13254f
+C238 a_6192_6786# n[10] 0.02116f
+C239 a_6960_6700# sg13cmos5l_buf_1_5.A 0.31984f
+C240 a_6960_6700# a_6768_6786# 0.01225f
+C241 a_6960_6700# a_7344_6786# 0.03259f
+C242 a_6960_6700# a_440_2180# 0.01019f
+C243 a_6960_6700# VPWR 0.25513f
+C244 a_6960_6700# n[5] 0.04995f
+C245 a_6960_6700# n[9] 0.2869f
+C246 sg13cmos5l_buf_1_5.A a_6768_6786# 0.0633f
+C247 sg13cmos5l_buf_1_5.A sg13cmos5l_buf_1_8.A 0.31585f
+C248 sg13cmos5l_buf_1_5.A sg13cmos5l_buf_1_6.A 0.3982f
+C249 sg13cmos5l_buf_1_5.A a_440_2180# 0.06685f
+C250 sg13cmos5l_buf_1_5.A a_5732_4960# 0.03051f
+C251 sg13cmos5l_buf_1_5.A a_6884_4960# 0.4143f
+C252 sg13cmos5l_buf_1_5.A a_7460_4960# 0.01945f
+C253 sg13cmos5l_buf_1_5.A a_5670_4250# 0.02574f
+C254 sg13cmos5l_buf_1_5.A a_6822_4250# 0.13213f
+C255 sg13cmos5l_buf_1_5.A VPWR 1.50022f
+C256 sg13cmos5l_buf_1_5.A n[5] 0.01423f
+C257 a_6768_6786# a_440_2180# 0.01628f
+C258 a_6768_6786# VPWR 0.13254f
+C259 a_6768_6786# n[5] 0.02116f
+C260 a_7536_6700# sg13cmos5l_buf_1_8.A 0.31984f
+C261 a_7536_6700# a_7344_6786# 0.01225f
+C262 a_7536_6700# a_7920_6786# 0.03259f
+C263 a_7536_6700# a_440_2180# 0.01019f
+C264 a_7536_6700# VPWR 0.25513f
+C265 a_7536_6700# n[9] 0.04995f
+C266 a_7536_6700# n[6] 0.2869f
+C267 sg13cmos5l_buf_1_8.A a_7344_6786# 0.0633f
+C268 sg13cmos5l_buf_1_8.A sg13cmos5l_buf_1_6.A 1.09619f
+C269 sg13cmos5l_buf_1_8.A sg13cmos5l_buf_1_7.A 0.91737f
+C270 sg13cmos5l_buf_1_8.A a_440_2180# 0.07389f
+C271 sg13cmos5l_buf_1_8.A a_7460_4960# 0.41416f
+C272 sg13cmos5l_buf_1_8.A a_8036_4960# 0.01963f
+C273 sg13cmos5l_buf_1_8.A a_8612_4960# 0.03042f
+C274 sg13cmos5l_buf_1_8.A a_7398_4250# 0.1296f
+C275 sg13cmos5l_buf_1_8.A a_8550_4250# 0.02881f
+C276 sg13cmos5l_buf_1_8.A VPWR 1.48412f
+C277 sg13cmos5l_buf_1_8.A n[9] 0.01423f
+C278 a_7344_6786# a_440_2180# 0.01628f
+C279 a_7344_6786# VPWR 0.13254f
+C280 a_7344_6786# n[9] 0.02116f
+C281 a_8112_6700# sg13cmos5l_buf_1_6.A 0.31984f
+C282 a_8112_6700# a_7920_6786# 0.01225f
+C283 a_8112_6700# a_8496_6786# 0.03259f
+C284 a_8112_6700# a_440_2180# 0.01019f
+C285 a_8112_6700# VPWR 0.25513f
+C286 a_8112_6700# n[6] 0.04995f
+C287 a_8112_6700# n[8] 0.2869f
+C288 sg13cmos5l_buf_1_6.A a_7920_6786# 0.0633f
+C289 sg13cmos5l_buf_1_6.A sg13cmos5l_buf_1_7.A 0.54654f
+C290 sg13cmos5l_buf_1_6.A a_440_2180# 0.07963f
+C291 sg13cmos5l_buf_1_6.A a_6884_4960# 0.03027f
+C292 sg13cmos5l_buf_1_6.A a_8036_4960# 0.4142f
+C293 sg13cmos5l_buf_1_6.A a_8612_4960# 0.01945f
+C294 sg13cmos5l_buf_1_6.A a_6822_4250# 0.0377f
+C295 sg13cmos5l_buf_1_6.A a_7398_4250# 0.01695f
+C296 sg13cmos5l_buf_1_6.A a_7974_4250# 0.1387f
+C297 sg13cmos5l_buf_1_6.A VPWR 1.37119f
+C298 sg13cmos5l_buf_1_6.A n[6] 0.01423f
+C299 a_7920_6786# a_440_2180# 0.01628f
+C300 a_7920_6786# VPWR 0.13254f
+C301 a_7920_6786# n[6] 0.02116f
+C302 a_8688_6700# sg13cmos5l_buf_1_7.A 0.31984f
+C303 a_8688_6700# a_8496_6786# 0.01225f
+C304 a_8688_6700# a_9072_6786# 0.03259f
+C305 a_8688_6700# a_440_2180# 0.01019f
+C306 a_8688_6700# VPWR 0.25487f
+C307 a_8688_6700# n[8] 0.04995f
+C308 a_8688_6700# n[7] 0.2869f
+C309 sg13cmos5l_buf_1_7.A a_8496_6786# 0.0633f
+C310 sg13cmos5l_buf_1_7.A a_440_2180# 0.46699f
+C311 sg13cmos5l_buf_1_7.A a_8036_4960# 0.03502f
+C312 sg13cmos5l_buf_1_7.A a_8612_4960# 0.41449f
+C313 sg13cmos5l_buf_1_7.A a_534_3390# 0.03535f
+C314 sg13cmos5l_buf_1_7.A a_7974_4250# 0.02501f
+C315 sg13cmos5l_buf_1_7.A a_8550_4250# 0.12996f
+C316 sg13cmos5l_buf_1_7.A VPWR 1.68705f
+C317 sg13cmos5l_buf_1_7.A n[8] 0.01423f
+C318 a_8496_6786# a_440_2180# 0.01628f
+C319 a_8496_6786# VPWR 0.13254f
+C320 a_8496_6786# n[8] 0.02116f
+C321 a_9072_6786# a_440_2180# 0.01869f
+C322 a_9072_6786# VPWR 0.12575f
+C323 a_9072_6786# n[7] 0.02116f
+C324 a_440_2180# a_548_4960# 0.13711f
+C325 a_440_2180# a_1124_4960# 0.13721f
+C326 a_440_2180# a_1700_4960# 0.13721f
+C327 a_440_2180# a_2276_4960# 0.13721f
+C328 a_440_2180# a_2852_4960# 0.13721f
+C329 a_440_2180# a_3428_4960# 0.13721f
+C330 a_440_2180# a_4004_4960# 0.13721f
+C331 a_440_2180# a_4580_4960# 0.13721f
+C332 a_440_2180# a_5156_4960# 0.13721f
+C333 a_440_2180# a_5732_4960# 0.13721f
+C334 a_440_2180# a_6308_4960# 0.13721f
+C335 a_440_2180# a_6884_4960# 0.13721f
+C336 a_440_2180# a_7460_4960# 0.13721f
+C337 a_440_2180# a_8036_4960# 0.13721f
+C338 a_440_2180# a_8612_4960# 0.14447f
+C339 a_440_2180# a_534_3390# 2.62317f
+C340 a_440_2180# a_8550_4250# 0.01071f
+C341 a_440_2180# a_530_2040# 3.06337f
+C342 a_440_2180# a_2466_2040# 0.06963f
+C343 a_440_2180# a_610_350# 0.11374f
+C344 a_440_2180# VPWR 34.51968f
+C345 a_548_4960# a_1124_4960# 0.03283f
+C346 a_548_4960# VPWR 1.42323f
+C347 a_548_4960# en 0.01473f
+C348 a_1124_4960# a_1700_4960# 0.03283f
+C349 a_1124_4960# VPWR 1.4227f
+C350 a_1700_4960# a_2276_4960# 0.03283f
+C351 a_1700_4960# VPWR 1.42969f
+C352 a_2276_4960# a_2852_4960# 0.03283f
+C353 a_2276_4960# VPWR 1.42892f
+C354 a_2852_4960# a_3428_4960# 0.03283f
+C355 a_2852_4960# VPWR 1.42892f
+C356 a_3428_4960# a_4004_4960# 0.03283f
+C357 a_3428_4960# VPWR 1.42892f
+C358 a_4004_4960# a_4580_4960# 0.03283f
+C359 a_4004_4960# VPWR 1.42892f
+C360 a_4580_4960# a_5156_4960# 0.03283f
+C361 a_4580_4960# VPWR 1.42892f
+C362 a_5156_4960# a_5732_4960# 0.03283f
+C363 a_5156_4960# VPWR 1.42892f
+C364 a_5732_4960# a_6308_4960# 0.03283f
+C365 a_5732_4960# VPWR 1.42892f
+C366 a_6308_4960# a_6884_4960# 0.03283f
+C367 a_6308_4960# VPWR 1.42892f
+C368 a_6884_4960# a_7460_4960# 0.03283f
+C369 a_6884_4960# VPWR 1.42892f
+C370 a_7460_4960# a_8036_4960# 0.03283f
+C371 a_7460_4960# VPWR 1.42903f
+C372 a_8036_4960# a_8612_4960# 0.03283f
+C373 a_8036_4960# VPWR 1.4302f
+C374 a_8612_4960# a_534_3390# 0.02098f
+C375 a_8612_4960# VPWR 1.44078f
+C376 a_534_3390# a_486_4250# 0.09566f
+C377 a_534_3390# a_1062_4250# 0.09812f
+C378 a_534_3390# a_1638_4250# 0.09812f
+C379 a_534_3390# a_2214_4250# 0.09812f
+C380 a_534_3390# a_2790_4250# 0.09812f
+C381 a_534_3390# a_3366_4250# 0.09812f
+C382 a_534_3390# a_3942_4250# 0.09812f
+C383 a_534_3390# a_4518_4250# 0.09812f
+C384 a_534_3390# a_5094_4250# 0.09812f
+C385 a_534_3390# a_5670_4250# 0.09812f
+C386 a_534_3390# a_6246_4250# 0.09812f
+C387 a_534_3390# a_6822_4250# 0.09812f
+C388 a_534_3390# a_7398_4250# 0.09812f
+C389 a_534_3390# a_7974_4250# 0.09812f
+C390 a_534_3390# a_8550_4250# 0.12419f
+C391 a_534_3390# a_530_2040# 0.8321f
+C392 a_534_3390# a_2466_2040# 0.07053f
+C393 a_534_3390# a_610_350# 0.01623f
+C394 a_534_3390# VPWR 1.78658f
+C395 a_534_3390# en 0.05451f
+C396 a_486_4250# a_1062_4250# 0.05724f
+C397 a_486_4250# VPWR 0.02185f
+C398 a_486_4250# en 0.05539f
+C399 a_1062_4250# a_1638_4250# 0.05724f
+C400 a_1062_4250# VPWR 0.05811f
+C401 a_1638_4250# a_2214_4250# 0.05724f
+C402 a_1638_4250# VPWR 0.05753f
+C403 a_2214_4250# a_2790_4250# 0.05724f
+C404 a_2214_4250# VPWR 0.05701f
+C405 a_2790_4250# a_3366_4250# 0.05724f
+C406 a_2790_4250# VPWR 0.05701f
+C407 a_3366_4250# a_3942_4250# 0.05724f
+C408 a_3366_4250# VPWR 0.05701f
+C409 a_3942_4250# a_4518_4250# 0.05724f
+C410 a_3942_4250# VPWR 0.05701f
+C411 a_4518_4250# a_5094_4250# 0.05724f
+C412 a_4518_4250# VPWR 0.05701f
+C413 a_5094_4250# a_5670_4250# 0.05724f
+C414 a_5094_4250# VPWR 0.05701f
+C415 a_5670_4250# a_6246_4250# 0.05724f
+C416 a_5670_4250# VPWR 0.05701f
+C417 a_6246_4250# a_6822_4250# 0.05724f
+C418 a_6246_4250# VPWR 0.05701f
+C419 a_6822_4250# a_7398_4250# 0.05724f
+C420 a_6822_4250# VPWR 0.05701f
+C421 a_7398_4250# a_7974_4250# 0.05724f
+C422 a_7398_4250# VPWR 0.05701f
+C423 a_7974_4250# a_8550_4250# 0.05724f
+C424 a_7974_4250# VPWR 0.05701f
+C425 a_8550_4250# VPWR 0.05843f
+C426 a_530_2040# a_2466_2040# 1.01406f
+C427 a_530_2040# a_610_350# 1.14585f
+C428 a_530_2040# a_796_620# 0.14663f
+C429 a_530_2040# a_1008_620# 0.13511f
+C430 a_530_2040# a_1220_620# 0.12945f
+C431 a_530_2040# a_1432_620# 0.12648f
+C432 a_530_2040# a_1644_620# 0.12481f
+C433 a_530_2040# a_1856_620# 0.12312f
+C434 a_530_2040# a_2068_620# 0.10051f
+C435 a_530_2040# VPWR 1.11341f
+C436 a_530_2040# s[7] 0.0292f
+C437 a_530_2040# s[6] 0.02903f
+C438 a_530_2040# s[5] 0.02883f
+C439 a_530_2040# s[4] 0.02879f
+C440 a_530_2040# s[3] 0.02873f
+C441 a_530_2040# s[2] 0.02872f
+C442 a_530_2040# s[1] 0.0287f
+C443 a_2466_2040# a_610_350# 0.51628f
+C444 a_2466_2040# a_796_620# 0.0221f
+C445 a_2466_2040# a_1008_620# 0.02428f
+C446 a_2466_2040# a_1220_620# 0.02428f
+C447 a_2466_2040# a_1432_620# 0.02428f
+C448 a_2466_2040# a_1644_620# 0.02428f
+C449 a_2466_2040# a_1856_620# 0.02428f
+C450 a_2466_2040# a_2068_620# 0.16876f
+C451 a_2466_2040# VPWR 0.48652f
+C452 a_610_350# a_796_620# 0.26408f
+C453 a_610_350# a_2068_620# 0.01771f
+C454 a_610_350# VPWR 0.42924f
+C455 a_610_350# s[7] 0.01637f
+C456 a_796_620# a_1008_620# 0.28936f
+C457 a_796_620# VPWR 0.07074f
+C458 a_796_620# s[6] 0.01636f
+C459 a_1008_620# a_1220_620# 0.25921f
+C460 a_1008_620# VPWR 0.06827f
+C461 a_1008_620# s[5] 0.01636f
+C462 a_1220_620# a_1432_620# 0.28936f
+C463 a_1220_620# VPWR 0.06827f
+C464 a_1220_620# s[4] 0.01636f
+C465 a_1432_620# a_1644_620# 0.25921f
+C466 a_1432_620# VPWR 0.06827f
+C467 a_1432_620# s[3] 0.01636f
+C468 a_1644_620# a_1856_620# 0.28936f
+C469 a_1644_620# VPWR 0.06827f
+C470 a_1644_620# s[2] 0.01636f
+C471 a_1856_620# a_2068_620# 0.25921f
+C472 a_1856_620# VPWR 0.06827f
+C473 a_1856_620# s[1] 0.01636f
+C474 a_2068_620# VPWR 0.2143f
+C475 a_2068_620# s[0] 0.01826f
+C476 VPWR n[0] 0.12158f
+C477 VPWR n[14] 0.12158f
+C478 VPWR n[1] 0.12158f
+C479 VPWR n[13] 0.12158f
+C480 VPWR n[2] 0.12158f
+C481 VPWR n[12] 0.12158f
+C482 VPWR n[3] 0.12158f
+C483 VPWR n[11] 0.12158f
+C484 VPWR n[4] 0.12158f
+C485 VPWR n[10] 0.12158f
+C486 VPWR n[5] 0.12158f
+C487 VPWR n[9] 0.12158f
+C488 VPWR n[6] 0.12158f
+C489 VPWR n[8] 0.12158f
+C490 VPWR n[7] 0.12071f
+C491 VPWR en 0.27424f
+C492 n[0] n[14] 0.04996f
+C493 n[14] n[1] 0.04996f
+C494 n[1] n[13] 0.04996f
+C495 n[13] n[2] 0.04996f
+C496 n[2] n[12] 0.04996f
+C497 n[12] n[3] 0.04996f
+C498 n[3] n[11] 0.04996f
+C499 n[11] n[4] 0.04996f
+C500 n[4] n[10] 0.04996f
+C501 n[10] n[5] 0.04996f
+C502 n[5] n[9] 0.04996f
+C503 n[9] n[6] 0.04996f
+C504 n[6] n[8] 0.04996f
+C505 n[8] n[7] 0.04996f
+C506 s[7] s[6] 0.32889f
+C507 s[6] s[5] 0.09279f
+C508 s[5] s[4] 0.32889f
+C509 s[4] s[3] 0.09279f
+C510 s[3] s[2] 0.32889f
+C511 s[2] s[1] 0.09279f
+C512 s[1] s[0] 0.32889f
+C513 s[0] VGND 0.22138f
+C514 s[1] VGND 0.1708f
+C515 s[2] VGND 0.17084f
+C516 s[3] VGND 0.17085f
+C517 s[4] VGND 0.17088f
+C518 s[5] VGND 0.17089f
+C519 s[6] VGND 0.171f
+C520 s[7] VGND 0.22112f
+C521 en VGND 0.55955f
+C522 n[7] VGND 0.39918f
+C523 n[8] VGND 0.30864f
+C524 n[6] VGND 0.30835f
+C525 n[9] VGND 0.30835f
+C526 n[5] VGND 0.30835f
+C527 n[10] VGND 0.30835f
+C528 n[4] VGND 0.30835f
+C529 n[11] VGND 0.30835f
+C530 n[3] VGND 0.30835f
+C531 n[12] VGND 0.30835f
+C532 n[2] VGND 0.30835f
+C533 n[13] VGND 0.30835f
+C534 n[1] VGND 0.30835f
+C535 n[14] VGND 0.30836f
+C536 n[0] VGND 0.348f
+C537 VPWR VGND 10.67104f
+C538 a_2068_620# VGND 1.5944f
+C539 a_1856_620# VGND 0.39992f
+C540 a_1644_620# VGND 0.39992f
+C541 a_1432_620# VGND 0.39992f
+C542 a_1220_620# VGND 0.39992f
+C543 a_1008_620# VGND 0.39992f
+C544 a_796_620# VGND 0.39992f
+C545 a_610_350# VGND 2.13781f
+C546 a_2466_2040# VGND 4.50332f
+C547 a_530_2040# VGND 14.2937f
+C548 a_8550_4250# VGND 0.87585f
+C549 a_7974_4250# VGND 0.86174f
+C550 a_7398_4250# VGND 0.86143f
+C551 a_6822_4250# VGND 0.86095f
+C552 a_6246_4250# VGND 0.86104f
+C553 a_5670_4250# VGND 0.8615f
+C554 a_5094_4250# VGND 0.8613f
+C555 a_4518_4250# VGND 0.86132f
+C556 a_3942_4250# VGND 0.86143f
+C557 a_3366_4250# VGND 0.86095f
+C558 a_2790_4250# VGND 0.86104f
+C559 a_2214_4250# VGND 0.8615f
+C560 a_1638_4250# VGND 0.8613f
+C561 a_1062_4250# VGND 0.86132f
+C562 a_486_4250# VGND 0.89842f
+C563 a_534_3390# VGND 25.9328f
+C564 a_548_4960# VGND 0.05799f
+C565 a_440_2180# VGND 20.9875f
+C566 a_9072_6786# VGND 0.12744f ; **FLOATING
+C567 a_8496_6786# VGND 0.08671f ; **FLOATING
+C568 sg13cmos5l_buf_1_7.A VGND 0.7241f
+C569 a_8688_6700# VGND 0.21421f
+C570 a_7920_6786# VGND 0.08595f ; **FLOATING
+C571 sg13cmos5l_buf_1_6.A VGND 0.90509f
+C572 a_8112_6700# VGND 0.21057f
+C573 a_7344_6786# VGND 0.08595f ; **FLOATING
+C574 sg13cmos5l_buf_1_8.A VGND 0.73976f
+C575 a_7536_6700# VGND 0.21017f
+C576 a_6768_6786# VGND 0.08595f ; **FLOATING
+C577 sg13cmos5l_buf_1_5.A VGND 0.75619f
+C578 a_6960_6700# VGND 0.21017f
+C579 a_6192_6786# VGND 0.08595f ; **FLOATING
+C580 sg13cmos5l_buf_1_9.A VGND 0.6793f
+C581 a_6384_6700# VGND 0.21017f
+C582 a_5616_6786# VGND 0.08595f ; **FLOATING
+C583 sg13cmos5l_buf_1_4.A VGND 0.69659f
+C584 a_5808_6700# VGND 0.21017f
+C585 a_5040_6786# VGND 0.08595f ; **FLOATING
+C586 sg13cmos5l_buf_1_10.A VGND 0.869f
+C587 a_5232_6700# VGND 0.21017f
+C588 a_4464_6786# VGND 0.08595f ; **FLOATING
+C589 sg13cmos5l_buf_1_3.A VGND 0.89864f
+C590 a_4656_6700# VGND 0.21017f
+C591 a_3888_6786# VGND 0.08595f ; **FLOATING
+C592 sg13cmos5l_buf_1_11.A VGND 0.73257f
+C593 a_4080_6700# VGND 0.21017f
+C594 a_3312_6786# VGND 0.08595f ; **FLOATING
+C595 sg13cmos5l_buf_1_2.A VGND 0.75619f
+C596 a_3504_6700# VGND 0.21017f
+C597 a_2736_6786# VGND 0.08595f ; **FLOATING
+C598 sg13cmos5l_buf_1_12.A VGND 0.6793f
+C599 a_2928_6700# VGND 0.21017f
+C600 a_2160_6786# VGND 0.08595f ; **FLOATING
+C601 sg13cmos5l_buf_1_1.A VGND 0.70086f
+C602 a_2352_6700# VGND 0.21017f
+C603 a_1584_6786# VGND 0.08595f ; **FLOATING
+C604 sg13cmos5l_buf_1_13.A VGND 0.86919f
+C605 a_1776_6700# VGND 0.21017f
+C606 a_1008_6786# VGND 0.08595f ; **FLOATING
+C607 sg13cmos5l_buf_1_0.A VGND 0.82231f
+C608 a_1200_6700# VGND 0.21017f
+C609 a_432_6786# VGND 0.12767f ; **FLOATING
+C610 sg13cmos5l_buf_1_14.A VGND 1.05753f
+C611 a_624_6700# VGND 0.25179f
+.ends
+

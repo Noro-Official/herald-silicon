@@ -6,7 +6,7 @@ module tb; integer target=-1; event strike; reg clk=0,rst_n=0; always #10 clk=~c
  tt_um_herald_hold u(.ui_in({csn,mosi,sck,1'b0,arm,mark,y,x}),.uo_out(uo),.uio_in(8'h0),.uio_out(uio),.uio_oe(oe),.ena(1'b1),.clk(clk),.rst_n(rst_n)); wire hold=uo[0];
  integer i,k,n,first,step,count,trials,seed,f; integer late,longh,miss,shorth,stay,perm,bad0,runs=0; reg [8*200-1:0] out;
  task xfer(input [6:0] a,input [7:0] d); reg [15:0] w; begin w={1'b1,a,d}; csn=0; #200; for(i=15;i>=0;i=i-1) begin mosi=w[i]; #100 sck=1; #100 sck=0; end #200 csn=1; #200; end endtask
- task init; begin rst_n=0; x=0; y=0; mark=0; arm=0; csn=1; #205 rst_n=1; #300; xfer(1,8'd250); xfer(2,0); xfer(3,8'd20); xfer(4,0); xfer(5,8'd60); xfer(0,8'h01); arm=1; #200; end endtask
+ task init; begin rst_n=0; x=0; y=0; mark=0; arm=0; csn=1; #205 rst_n=1; #300; xfer(1,8'd90); xfer(2,0); xfer(3,8'd20); xfer(4,0); xfer(5,8'd60); xfer(0,8'h01); arm=1; #200; end endtask
  realtime t0,s0; integer nh; real wd[0:7], at[0:7];
  always @(posedge hold) begin t0=$realtime; end
  always @(negedge hold) if(nh<8) begin wd[nh]=$realtime-t0; at[nh]=t0-s0; nh=nh+1; end
