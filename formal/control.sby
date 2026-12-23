@@ -4,7 +4,8 @@ depth 6
 [engines]
 smtbmc
 [script]
-read_verilog -formal -sv control.v
+read_verilog -formal -sv vote.v control.v
 prep -top control
 [files]
+../src/vote.v
 ../src/control.v

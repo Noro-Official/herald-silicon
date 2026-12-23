@@ -3,7 +3,7 @@
 // Herald on silicon: two particle-detector pulses in, one bounded "hold" signal out.
 module tt_um_herald_hold (input wire [7:0] ui_in, output wire [7:0] uo_out, input wire [7:0] uio_in, output wire [7:0] uio_out, output wire [7:0] uio_oe,
   input wire ena, clk, rst_n);
-  reg [1:0] rs; always @(posedge clk or negedge rst_n) if(~rst_n) rs<=2'b11; else rs<={rs[0],1'b0}; wire rst=rs[1];
+  wire [1:0] up2; safe_reg #(2) rs(.clk(clk),.rn(rst_n),.d({up2[0],1'b1}),.q(up2)); wire rst=~up2[1];
   wire [2:0] cal_gap; wire cal, cal_go, hold_en; wire [9:0] window, cutoff; wire [13:0] len; wire [6:0] addr; reg [7:0] ro;
   // Self-test: two pulses a known number of clocks apart (0 to 7), made by the crystal clock. They measure the ring's real gate delay.
   reg cx, cy; reg [3:0] ct; always @(posedge clk) if(rst|~cal) begin cx<=0; cy<=0; ct<=0; end else begin
@@ -16,11 +16,12 @@ module tt_um_herald_hold (input wire [7:0] ui_in, output wire [7:0] uo_out, inpu
   wire start=qx|qy, stop=(qx&qy)|giveup; wire [14:0] taps; wire lsb, done; wire [7:0] laps; wire [4:0] pos; wire [12:0] gap;
   ring_tdc tdc(.start(start),.stop(stop),.clr(clr),.taps(taps),.lsb(lsb),.laps(laps),.done(done));
   decode dec(.taps(taps),.lsb(lsb),.laps(laps),.pos(pos),.gap(gap));
-  reg [2:0] m; reg [1:0] ar, ca; always @(posedge clk) begin m<={m[1:0],ui_in[2]}; ar<={ar[0],ui_in[3]}; ca<={ca[0],ui_in[4]}; end
+  wire [2:0] m; safe_reg #(3) mk(.clk(clk),.rn(1'b1),.d({m[1:0],ui_in[2]}),.q(m));   // voted: a false mark would let a late hold through
+  reg [1:0] ar, ca; always @(posedge clk) begin ar<={ar[0],ui_in[3]}; ca<={ca[0],ui_in[4]}; end
   wire en=hold_en&ar[1]&~rst; wire req, ep, es, er, busy, hold, dis;
   control ctl(.clk(clk),.rst(rst),.first(start),.second(stop),.done(done),.gap(gap),.window(window),.mark(m[1]&~m[2]),.cutoff(cutoff),.enable(en),.cal(cal),
     .giveup(giveup),.clr(clr),.req(req),.ev_pair(ep),.ev_single(es),.ev_refused(er),.busy(busy));
-  hold_pair hp(.clk(clk),.rst(rst),.req(req),.drop(~en|ca[1]),.len(len),.hold(hold),.disagree(dis));
+  hold_vote hv(.clk(clk),.rst(rst),.req(req),.drop(~en|ca[1]),.len(len),.hold(hold),.disagree(dis));
   // the ring's result is copied once, five clocks after it stops
   reg [1:0] ss; reg [2:0] w; wire take=(w==3'd4); always @(posedge clk) begin ss<={ss[0],stop}; w<=(~ss[1])?3'd0:(&w)?w:w+3'd1; end
   // results of the last event, and counters that wrap at 256

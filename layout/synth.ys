@@ -1,5 +1,5 @@
 read_liberty -lib ../pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib
-read_verilog -sv src/cells.v src/ring_tdc.v src/decode.v src/hold_timer.v src/control.v src/spi_regs.v src/tt_um_herald.v
+read_verilog -sv src/vote.v src/cells.v src/ring_tdc.v src/decode.v src/hold_timer.v src/control.v src/spi_regs.v src/tt_um_herald.v
 synth -top tt_um_herald_hold -flatten
 dfflibmap -liberty ../pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib
 abc -liberty ../pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib -D 15000

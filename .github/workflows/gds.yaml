@@ -67,3 +67,32 @@ jobs:
           P
           S() { ls "$PWD/$F/sdf/$1/"*.sdf; }
           PDK=$PWD/pdk bash test/layout/run_layout.sh "$PWD/$F/nl/$N.nl.v" "$(S nom_fast_1p32V_m40C)" "$(S nom_typ_1p20V_25C)" "$(S nom_slow_1p08V_125C)"
+      # The copies of each voted bit, and the three hold timers, must sit too far apart for one particle.
+      - name: Measure the spacing
+        if: always()
+        run: python3 layout/spread.py check "$(ls build/*/final/def/*.def build/final/def/*.def "$(dirname "$(find build -path '*final/metrics.json')")"/def/*.def 2>/dev/null | head -1)" 10 -v
+
+  # Flips every flip-flop of the finished layout, one at a time, at random moments.
+  strike:
+    needs: gds
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: GDS_logs
+          path: build
+      - name: Install Icarus Verilog
+        run: |
+          wget -q https://github.com/TinyTapeout/iverilog/releases/download/v13.0/iverilog_13.0-1_amd64.deb
+          sudo apt-get install -y ./iverilog_13.0-1_amd64.deb
+      - name: Get the cell library
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/IHP-GmbH/IHP-Open-PDK pdk
+          git -C pdk sparse-checkout set ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog
+      - name: Flip every flip-flop
+        run: |
+          F=$(dirname "$(find build -path '*final/metrics.json')")
+          PDK=$PWD/pdk python3 test/layout/strike.py "$F/nl/tt_um_herald_hold.nl.v" "$(ls "$F"/sdf/nom_typ_1p20V_25C/*.sdf)" 20

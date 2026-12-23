@@ -1,0 +1,55 @@
+"""Keeps things that must not be hit together apart on the chip: the three copies of each voted bit, and the storage of the three hold timers.
+  spread.py check layout.def [gap_um]          measures the gaps in a finished layout
+  spread.py plan  layout.def gap_um config.json   chooses new places for flip-flops that sit too close, and writes them into the config"""
+import collections,json,re,sys
+W,H=12.96,3.78                                           # size of the flip-flop sg13cmos5l_dfrbpq_1, um
+def read(path):
+    s=open(path).read();u=float(re.search(r'UNITS DISTANCE MICRONS (\d+)',s)[1]);die=[float(x)/u for x in re.search(r'DIEAREA \( (\S+) (\S+) \) \( (\S+) (\S+) \)',s).groups()];ff={}
+    for n,x,y in re.findall(r'- (\S+) sg13cmos5l_dfrbpq_\d [^;]*?(?:PLACED|FIXED) \( (-?\d+) (-?\d+) \)',s): ff[n.replace('\\','')]=(float(x)/u,float(y)/u)
+    return die,ff
+def key(n):
+    """voted bit -> ('bit', name, copy); timer flip-flop -> ('timer', number)"""
+    n=n.replace('/','.')
+    m=re.match(r'(.*\bb\[\d+\])\.c([012])\.u$',n)
+    if m: return('bit',m[1],int(m[2]))
+    m=re.match(r'hv\.t\[(\d)\]\.u\.b\[\d+\]\.c\.u$',n)
+    if m: return('timer',int(m[1]))
+def gap(a,b): dx=max(0,abs(a[0]-b[0])-W);dy=max(0,abs(a[1]-b[1])-H);return(dx*dx+dy*dy)**.5
+def enemies(ks):
+    """for each flip-flop, the ones that it must be kept away from"""
+    bits=collections.defaultdict(list);tim=collections.defaultdict(list)
+    for n,k in ks.items(): (bits[k[1]] if k[0]=='bit' else tim[k[1]]).append(n)
+    e={}
+    for g in bits.values():
+        for n in g:e[n]=[m for m in g if m!=n]
+    for t,g in tim.items():
+        for n in g:e[n]=[m for o,h in tim.items() if o!=t for m in h]
+    return bits,tim,e
+if __name__=='__main__':
+    die,ff=read(sys.argv[2]);want=float(sys.argv[3]) if len(sys.argv)>3 else 10;ks={n:key(n) for n in ff if key(n)};bits,tim,e=enemies(ks)
+    ok=len(bits)==66 and all(len(g)==3 for g in bits.values()) and sorted(map(len,tim.values()))==[15]*3
+    print('PASS ' if ok else 'FAIL ',f'{len(bits)} voted bits with {sum(map(len,bits.values()))} separate flip-flops, {len(tim)} timers with {sum(map(len,tim.values()))}')
+    worst=lambda P,ns:min(((gap(P[n],P[m]),n,m) for n in ns for m in e[n]),default=(0,'',''))
+    if sys.argv[1]=='check':
+        for t,ns in(('copies of one bit',[n for g in bits.values() for n in g]),('different hold timers',[n for g in tim.values() for n in g])):
+            g=worst(ff,ns);close=sum(gap(ff[n],ff[m])<want for n in ns for m in e[n])//2;good=g[0]>=want;ok&=good
+            print('PASS ' if good else 'FAIL ',f'{t}: nearest two are {g[0]:.1f} um apart, {close} pairs nearer than {want:g} um')
+        if '-v' in sys.argv:
+            for n in ks: print('POS',n,*ff[n])
+        sys.exit(not ok)
+    # plan: move as few flip-flops as possible, each to the nearest place that is far enough from everything it must avoid
+    goal=want+6;P=dict(ff);moved=set();x0,y0,x1,y1=die[0]+3,die[1]+4,die[2]-3-W,die[3]-4-H
+    sites=[(x0+i*(x1-x0)/40,round((y0+j*H)/H)*H) for i in range(41) for j in range(int((y1-y0)/H))]
+    load=lambda s,n:sum(abs(P[m][0]-s[0])<W and abs(P[m][1]-s[1])<H*.9 for m in P if m!=n)
+    for sweep in range(30):
+        badn=[n for n in ks if any(gap(P[n],P[m])<goal for m in e[n])]
+        if not badn: break
+        for n in badn:
+            if all(gap(P[n],P[m])>=goal for m in e[n]): continue
+            c=[(abs(s[0]-ff[n][0])+abs(s[1]-ff[n][1])+30*load(s,n),s) for s in sites if all(gap(s,P[m])>=goal for m in e[n])]
+            if c: P[n]=min(c)[1];moved.add(n)
+    print(f'INFO  {len(moved)} flip-flops moved after {sweep} rounds; nearest pair planned: {worst(P,list(ks))[0]:.1f} um')
+    lines=open(sys.argv[4]).read();lines=re.sub(r'\n  "//": "Written by layout/spread.py[^\n]*\n  "MANUAL_GLOBAL_PLACEMENTS": \{.*?\n  \},\n','\n',lines,flags=re.S)
+    body=',\n'.join(f'    {json.dumps(n.replace("/","."))}: {{"location": [{P[n][0]:.2f}, {P[n][1]:.2f}], "orientation": "N"}}' for n in sorted(moved))
+    lines=lines.replace('\n  "//": "Hold slack margin','\n  "//": "Written by layout/spread.py: copies of one bit, and the hold timers, are kept apart.",\n  "MANUAL_GLOBAL_PLACEMENTS": {\n'+body+'\n  },\n\n  "//": "Hold slack margin',1)
+    json.loads(lines);open(sys.argv[4],'w').write(lines)

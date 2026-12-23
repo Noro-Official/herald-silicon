@@ -4,8 +4,9 @@ depth 4
 [engines]
 smtbmc
 [script]
-read_verilog -formal -sv hold_timer.v props.v
+read_verilog -formal -sv vote.v hold_timer.v props.v
 prep -top props
 [files]
+../src/vote.v
 ../src/hold_timer.v
 props.v
