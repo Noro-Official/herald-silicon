@@ -39,8 +39,8 @@ if __name__=='__main__':
         if '-v' in sys.argv:
             for n in ks: print('POS',n,*ff[n])
         sys.exit(not ok)
-    # plan: move as few flip-flops as possible, each to the nearest place that is far enough from everything it must avoid
-    goal=want+6;P=dict(ff);moved=set();x0,y0,x1,y1=die[0]+3,die[1]+4,die[2]-3-W,die[3]-4-H
+    # plan: aim 18 um wider than asked, because the layout tool shifts cells afterwards. Move as few flip-flops as possible, each to the nearest place that is far enough from everything it must avoid
+    goal=want+18;P=dict(ff);moved=set();x0,y0,x1,y1=die[0]+3,die[1]+4,die[2]-3-W,die[3]-4-H
     sites=[(x0+i*(x1-x0)/40,round((y0+j*H)/H)*H) for i in range(41) for j in range(int((y1-y0)/H))]
     load=lambda s,n:sum(abs(P[m][0]-s[0])<W and abs(P[m][1]-s[1])<H*.9 for m in P if m!=n)
     for sweep in range(30):
