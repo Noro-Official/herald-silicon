@@ -14,13 +14,13 @@ A particle hit on a superconducting quantum chip causes a burst of errors that l
 | Decide within one 1 us round | 60 to 80 ns after a syndrome round, 238 to 258 ns after a muon pair | simulation of 100 clock phases each |
 | Hold length exact, never above 200 us | proved, with any one of three timers corrupted on every clock | `formal/hold.sby` |
 | Same decision as `breakwater` | 9,000 simulated CNOTs at distance 5, 7 and 9: no disagreement on whether or in which round | `test/breakwater` |
-| One flipped flip-flop never lengthens or starts a hold | no case in 7,880 flips of the finished layout. 73 flips made one hold go missing | `test/layout/strike.py` |
+| One flipped flip-flop never lengthens or starts a hold | no case in 8,600 flips of a finished layout. 69 flips made a hold go missing | `test/layout/strike.py` |
 
-The 9,000 CNOTs include weak impacts, of which the library itself catches only 19 to 61%, so close calls are covered. A chip with an off-by-one threshold, made on purpose, fails 180 of 3,000. The flip test covers the build before the syndrome input was added. The stored syndrome count carries a parity bit, and it is proved that no single flip in it can start a hold (`formal/syndrome.sby`).
+The 9,000 CNOTs include weak impacts, of which the library itself catches only 19 to 61%, so close calls are covered. A chip with an off-by-one threshold, made on purpose, fails 180 of 3,000.  The stored syndrome count carries a parity bit, and it is proved that no single flip in it can start a hold (`formal/syndrome.sby`).
 
 ## 2. The time converter
 
-`start` releases a ring of 15 gates. `stop` photographs all 15 stages at once, through 15 taps, and a counter keeps the laps. One step is one gate delay. The ring runs only while it measures.
+`start` releases a ring of 15 gates. `stop` photographs all 15 stages at once, through 15 taps, and a counter keeps the laps. One step is one gate delay. The ring runs only while it measures. `stop` passes through a fixed delay of about 0.4 ns, so that the ring has always started when the photograph is taken. Without it, gaps below about two steps all read as zero in some layouts. The self-test measures this delay and removes it.
 
 The state of the art in the same 130 nm generation is the multipath gated ring oscillator of Straayer and Perrott (IEEE JSSC 44, 1089, 2009), with 6 ps per stage. This ring is 14 times coarser in its fast setting. It has no multipath stages and no noise shaping. It does not need them: scintillator light and the photosensor are expected to limit the timing long before the chip does.
 
@@ -74,9 +74,13 @@ The steady setting varies by 13 ps from chip to chip (process) and 2 ps from mis
 
 ## 6. Radiation
 
-82 bits decide whether, when and how long the chip holds. Each is kept in three flip-flops with a majority vote, and repaired on the next clock. Three timers vote on the hold itself. A timer that finds itself running alone stops one clock later. That rule was added because a flip test showed that a hidden error could otherwise wait up to 200 us for a second one.
+82 bits decide whether, when and how long the chip holds. Each is kept in three flip-flops with a majority vote, and repaired on the next clock. Three timers vote on the hold itself. A timer that finds itself running alone stops one clock later. The copies of one bit are placed at least 10 um apart, and so are the timers, so that one particle is unlikely to reach two. `layout/spread.py` checks this in every build. The logic between them is not triplicated. The single-timer rule was added because a flip test showed that a hidden error could otherwise wait up to 200 us for a second one.
 
-## 7. What is not done
+## 7. Room
+
+The two tiles are 89% full, and the hand-drawn ring takes 3% of them. There is no room for a second ring.
+
+## 8. What is not done
 
 - Jitter, and linearity (DNL and INL) with mismatch.
 - Wire resistance in the ring.
