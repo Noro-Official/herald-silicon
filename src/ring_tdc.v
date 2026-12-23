@@ -15,9 +15,9 @@
 `else
   `define CQ
 `endif
-module ring_tdc (input wire start, stop, clr, output reg [14:0] taps, output reg lsb, output wire [7:0] laps, output wire done);
+module ring_tdc (input wire start, stop, clr, output wire [14:0] taps, output reg lsb, output wire [7:0] laps, output wire done);
   wire [2:0] shot; c_shutter sh(.a(stop),.y(shot));
-  wire [14:0] n; reg halt; wire run=~halt; reg [7:0] c; reg odd; genvar i;
+  wire [14:0] n; reg halt; wire run=~halt; wire [7:0] c; wire odd; genvar i;
 `ifdef SIM
   real d[0:14]; integer k; initial for(k=0;k<15;k=k+1) d[k]=0.045;       // the test bench may give every gate its own delay
   reg [14:0] m; initial m=15'h5555; assign n=m;
@@ -28,12 +28,22 @@ module ring_tdc (input wire start, stop, clr, output reg [14:0] taps, output reg
   generate for(i=1;i<15;i=i+1) begin:g c_inv u(.a(n[i-1]),.y(n[i])); end endgenerate
 `endif
   always @(negedge n[14] or posedge clr) if(clr) halt<=`CQ 1'b0; else if(shot[2]) halt<=`CQ 1'b1;
-  generate for(i=0;i<15;i=i+1) begin:t always @(posedge shot[i%3] or posedge clr) if(clr) taps[i]<=1'b0; else taps[i]<=n[i]; end endgenerate
+  generate for(i=0;i<15;i=i+1) begin:t photo_ff p(.shot(shot[i%3]),.clr(clr),.d(n[i]),.q(taps[i])); end endgenerate
   always @(posedge shot[2] or posedge clr) if(clr) lsb<=1'b0; else lsb<=odd;
   // Odd or even lap. It switches at step 20 of each lap, long before the next lap's steps 11 to 20, the only place where it is used.
-  always @(posedge n[4] or posedge clr) if(clr) odd<=`CQ 1'b0; else odd<=`CQ ~odd;
+  toggle_ff to(.ck(n[4]),.clr(clr),.q(odd));
   // ripple counter: only the first bit has to keep up with the ring
-  always @(posedge n[14] or posedge clr) if(clr) c[0]<=`CQ 1'b0; else c[0]<=`CQ ~c[0];
-  generate for(i=1;i<8;i=i+1) begin:r always @(negedge c[i-1] or posedge clr) if(clr) c[i]<=`CQ 1'b0; else c[i]<=`CQ ~c[i]; end endgenerate
+  toggle_ff t0(.ck(n[14]),.clr(clr),.q(c[0]));
+  generate for(i=1;i<8;i=i+1) begin:r toggle_ff t(.ck(~c[i-1]),.clr(clr),.q(c[i])); end endgenerate
   assign laps=c; assign done=halt;
+endmodule
+
+// One flip-flop of the photograph.
+module photo_ff (input wire shot, clr, d, output reg q);
+  always @(posedge shot or posedge clr) if(clr) q<=1'b0; else q<=d;
+endmodule
+
+// One bit that flips on every rising edge of its own clock.
+module toggle_ff (input wire ck, clr, output reg q);
+  always @(posedge ck or posedge clr) if(clr) q<=`CQ 1'b0; else q<=`CQ ~q;
 endmodule
