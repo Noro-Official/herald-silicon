@@ -18,6 +18,7 @@ def key(n):
     if m: return('timer',int(m[1]))
 ORDER=[0,14,1,13,2,12,3,11,4,10,5,9,6,8,7]                # the ring's stages from left to right
 PHOTO={f'tdc.t[{i}].p/u':(2.88+13.44*(k//4),45.36+3.78*(k%4)) for k,i in enumerate(ORDER)}|{f'tdc.sh/{n}':(9.6+9.6*j,60.48) for j,n in enumerate(('l0','r','l1','l2'))}   # right above it
+TIMER={f'hv.t[{t}].u/b[{i}].c/u':(70+19.2*(i%5),y+15.12*(i//5)) for t,y in enumerate((7.56,83.16,158.76)) for i in range(15)}           # three bands, 40 um apart
 def gap(a,b): dx=max(0,abs(a[0]-b[0])-W);dy=max(0,abs(a[1]-b[1])-H);return(dx*dx+dy*dy)**.5
 def enemies(ks):
     """for each flip-flop, the ones that it must be kept away from"""
@@ -50,6 +51,7 @@ if __name__=='__main__':
     edge=lambda n:ks[n][0]=='timer' and ff[n][0]>x1-15                     # timers crowd the right edge, where the tool pushes them about: bring them in
     inside=lambda n:ff[n][0]<62 and ff[n][1]<68
     load=lambda s,n:sum(abs(P[m][0]-s[0])<W and abs(P[m][1]-s[1])<H*.9 for m in P if m!=n)
+    P.update({n:v for n,v in TIMER.items() if n in P});ff={**ff,**{n:P[n] for n in TIMER if n in P}}
     for sweep in range(30):
         badn=[n for n in ks if ((edge(n) or inside(n)) and n not in moved) or any(gap(P[n],P[m])<goal for m in e[n])]
         if not badn: break
