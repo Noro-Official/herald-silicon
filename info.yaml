@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title:        "Herald: particle alert with a proven-safe hold"      # Project title
-  author:       ""      # Your name
+  author:       "Noro-Official (RTL written with Claude AI)"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Times two detector pulses to tens of picoseconds and raises a hold signal whose length limit is formally proved, even if radiation upsets one timer"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
