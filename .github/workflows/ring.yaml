@@ -20,7 +20,7 @@ jobs:
           git clone -q --depth 1 -b ngspice-47 https://github.com/ngspice/ngspice; cd ngspice; ./autogen.sh > a.log 2>&1; mkdir r; cd r; ../configure --prefix=$HOME/eda/ngspice --disable-debug --without-x --enable-osdi --enable-klu --enable-xspice > c.log; make -j4 > m.log 2>&1; make install > i.log
           cd ~/b; git clone -q --depth 1 https://github.com/RTimothyEdwards/magic; cd magic; ./configure --prefix=$HOME/eda/magic --without-opengl > c.log; make -j4 > m.log 2>&1; make install > i.log
           cd ~/b; git clone -q --depth 1 https://github.com/RTimothyEdwards/netgen; cd netgen; ./configure --prefix=$HOME/eda/netgen > c.log; make > m.log 2>&1; make install > i.log
-          cd ~/b; git clone -q --depth 1 https://github.com/arpadbuermen/OpenVAF; cd OpenVAF; LLVM_SYS_181_PREFIX=/usr/lib/llvm-18 cargo build -q --release --features llvm18 --bin openvaf-r
+          cd ~/b; git clone -q --depth 1 https://github.com/arpadbuermen/OpenVAF; cd OpenVAF; export PATH=/usr/lib/llvm-18/bin:$PATH; LLVM_SYS_181_PREFIX=/usr/lib/llvm-18 cargo build -q --release --features llvm18 --bin openvaf-r
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/IHP-GmbH/IHP-Open-PDK p; git -C p sparse-checkout set ihp-sg13g2/libs.tech/verilog-a
           for m in psp103/psp103 psp103/psp103_nqs r3_cmc/r3_cmc; do target/release/openvaf-r -D__NGSPICE__ --target_cpu generic -o ~/eda/$(basename $m).osdi p/ihp-sg13g2/libs.tech/verilog-a/$m.va; done
           for m in psp103 psp103_nqs r3_cmc; do echo "osdi '$HOME/eda/$m.osdi'"; done > ~/eda/.spiceinit; ls -la ~/eda
