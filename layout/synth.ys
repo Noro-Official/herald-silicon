@@ -1,0 +1,14 @@
+read_liberty -lib ../pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib
+read_verilog -sv src/cells.v src/ring_tdc.v src/decode.v src/hold_timer.v src/control.v src/spi_regs.v src/tt_um_herald.v
+synth -top tt_um_herald_hold -flatten
+dfflibmap -liberty ../pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib
+abc -liberty ../pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib -D 15000
+setundef -zero
+hilomap -singleton -hicell sg13cmos5l_tiehi L_HI -locell sg13cmos5l_tielo L_LO
+opt_clean -purge
+tee -o pnr/stat.txt stat -liberty ../pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib -top tt_um_herald_hold
+flatten
+delete t:$scopeinfo
+opt_clean -purge
+write_verilog -noattr -noexpr -nohex -nodec pnr/net.v
+stat -liberty ../pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib

@@ -1,0 +1,10 @@
+[options]
+mode prove
+depth 6
+[engines]
+smtbmc
+[script]
+read_verilog -formal -sv control.v
+prep -top control
+[files]
+../src/control.v

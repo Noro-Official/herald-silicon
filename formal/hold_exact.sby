@@ -1,0 +1,11 @@
+[options]
+mode prove
+depth 4
+[engines]
+smtbmc
+[script]
+read_verilog -formal -sv hold_timer.v props.v
+prep -top props_clean
+[files]
+../src/hold_timer.v
+props.v
