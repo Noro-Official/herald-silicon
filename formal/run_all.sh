@@ -16,5 +16,6 @@ plant vote.v 's/assign q=(c0&c1)|(c1&c2)|(c0&c2);/assign q=c0;/' control "contro
 plant control.v 's/if(open) n_req=1;/if(seen) n_req=1;/' control "deadline ignored"
 plant control.v 's/if(giveup|~near)/if(~near)/' control "a single hit is accepted as a pair"
 plant hold_timer.v 's/|(hold&~voted)//' hold "a wrong timer runs on unseen"
-plant syndrome.v "s/last<=count;/last<=last|count;/" syndrome "an old round is still counted"
+plant syndrome.v "s/if(rst|~arm) n=9.d0; else if(mark)/if(mark)/" syndrome "an old round is still counted"
+plant syndrome.v "s/&{8{good}}//" syndrome "a flipped count can start a hold"
 exit $bad
