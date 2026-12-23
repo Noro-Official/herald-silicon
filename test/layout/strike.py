@@ -5,7 +5,7 @@ here=os.path.dirname(os.path.abspath(__file__));nl,sdf=map(os.path.abspath,sys.a
 V=os.environ['PDK']+'/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog/';w=tempfile.mkdtemp();P=os.cpu_count()
 subprocess.check_call([sys.executable,here+'/sim_cells.py',V+'sg13cmos5l_stdcell.v',w+'/cells.v']);subprocess.check_call([sys.executable,here+'/flatten_names.py',w,nl,sdf,sdf,sdf])
 n=open(w+'/gl.v').read();ff=[]
-real=dict((re.sub(r'[^A-Za-z0-9_]','_',x),x) for x in re.findall(r'sg13cmos5l_dfr\w+\s+\\?(\S+)',open(nl).read()))
+real={re.sub(r'[^A-Za-z0-9_]','_',i.lstrip('\\')):re.search(r'\.Q\w*\s*\(\s*\\?(.*?)\s*\)',b)[1] for i,b in re.findall(r'sg13cmos5l_dfr\w+\s+(\S+)\s*\((.*?)\);',open(nl).read(),re.S)}   # named by what they store
 def tag(m): ff.append(real[m[2]]);return f'{m[1]} #(.ID({len(ff)-1})) {m[2]} '
 n=re.sub(r'(sg13cmos5l_dfr\w+)\s+(\S+)\s',tag,n);open(w+'/gl.v','w').write(n)
 # the library's flip-flop, with a storage node that the test can flip
@@ -24,11 +24,11 @@ for p in ps:p.wait()
 log=''.join(open(f'{w}/l{k}').read() for k in range(P));res=sorted([list(map(int,l.split()[1:])) for k in range(P) for l in open(f'{w}/o{k}') if l.startswith('ff')])
 for l in log.splitlines():
     if 'FAIL' in l: print(l)
-N=len(ff)*trials;S=[sum(r[i] for r in res) for i in range(2,7)]
+N=len(ff)*trials;S=[sum(r[i] for r in res) for i in range(2,8)]
 print(f'INFO  {len(ff)} flip-flops, {trials} flips each at random moments: {N} flips')
-for t,v in zip(('hold missing','hold too short','hold too long','hold that should not be there','damage still there afterwards'),S): print(f'INFO  {t}: {v} ({100*v/N:.2f}%)')
+for t,v in zip(('hold missing','hold too short','hold too long','hold that should not be there','next event also affected','still wrong after that'),S): print(f'INFO  {t}: {v} ({100*v/N:.2f}%)')
 def group(x): return re.sub(r'\d+','#',re.sub(r'[\\\[\]]','',x))
-for i,t in((4,'too long'),(5,'should not be there'),(6,'damage stays'),(2,'missing'),(3,'too short')):
+for i,t in((4,'too long'),(5,'should not be there'),(7,'still wrong'),(6,'next event'),(2,'missing'),(3,'too short')):
     g=collections.Counter()
     for r in res:
         if r[i]: g[ff[r[0]]]+=r[i]

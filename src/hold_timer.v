@@ -16,7 +16,7 @@
 `ifdef FORMAL
   reg [14:0] s; always @(posedge clk) s <= {h,l}^flip; assign {hold,left}=s; assign f_left=left;
 `else
-  wire [14:0] d={h,l}, q; assign {hold,left}=q;
+  wire [14:0] d, q; assign d={h,l}; assign {hold,left}=q;
   genvar i; generate for(i=0;i<15;i=i+1) begin:b ff_copy c(.clk(clk),.rn(1'b1),.d(d[i]),.q(q[i])); end endgenerate
 `endif
 endmodule

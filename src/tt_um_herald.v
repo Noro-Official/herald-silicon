@@ -17,7 +17,7 @@ module tt_um_herald_hold (input wire [7:0] ui_in, output wire [7:0] uo_out, inpu
   ring_tdc tdc(.start(start),.stop(stop),.clr(clr),.taps(taps),.lsb(lsb),.laps(laps),.done(done));
   decode dec(.taps(taps),.lsb(lsb),.laps(laps),.pos(pos),.gap(gap));
   wire [2:0] m; safe_reg #(3) mk(.clk(clk),.rn(1'b1),.d({m[1:0],ui_in[2]}),.q(m));   // voted: a false mark would let a late hold through
-  reg [1:0] ar, ca; always @(posedge clk) begin ar<={ar[0],ui_in[3]}; ca<={ca[0],ui_in[4]}; end
+  wire [1:0] ar, ca; safe_reg #(4) pins(.clk(clk),.rn(1'b1),.d({ar[0],ui_in[3],ca[0],ui_in[4]}),.q({ar,ca}));
   wire en=hold_en&ar[1]&~rst; wire req, ep, es, er, busy, hold, dis;
   control ctl(.clk(clk),.rst(rst),.first(start),.second(stop),.done(done),.gap(gap),.window(window),.mark(m[1]&~m[2]),.cutoff(cutoff),.enable(en),.cal(cal),
     .giveup(giveup),.clr(clr),.req(req),.ev_pair(ep),.ev_single(es),.ev_refused(er),.busy(busy));
