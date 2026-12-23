@@ -68,3 +68,16 @@ jobs:
           verilator --version; /usr/bin/env python3 -c 'import sys; print(sys.version)'
           verilator --lint-only -DSIM --timing -Wall -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-MULTITOP -Wno-SYNCASYNCNET -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC -Wno-CASEINCOMPLETE -Wno-ZERODLY --top-module tt_um_herald_hold $(ls src/*.v) src/ring/herald_ring_model.v
           python3 -m pip install -q -r test/requirements.txt && cd test/unit && make && python3 -m cocotb_tools.check_results results.xml
+
+  # The chip against the breakwater library: the same syndrome counts, the same decision, round for round.
+  breakwater:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq iverilog; pip install -q "breakwater-qec[open]==0.13.0"
+          iverilog -g2012 -DSIM -s tb -o chip test/breakwater/tb_breakwater.v src/*.v src/ring/herald_ring_model.v
+          for d in 5 7 9; do python3 test/breakwater/make_vectors.py $d 1500 v.hex; vvp chip +vec=v.hex | tee -a log; done; [ "$(grep -c ^PASS log)" = 3 ]

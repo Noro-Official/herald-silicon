@@ -2,9 +2,9 @@
 # Runs the proofs, with radiation flipping one copy of any voted bit, or one whole timer, on every clock. Then plants faults on purpose to check
 # that each proof would notice. Needs SymbiYosys.
 cd "$(dirname "$0")"; bad=0
-for p in hold settings control; do r=$(sby -f $p.sby 2>&1 | grep -c "DONE (PASS"); [ $r = 1 ] && echo "PASS  $p" || { echo "FAIL  $p"; bad=1; }; rm -rf $p; done
+for p in hold settings control syndrome; do r=$(sby -f $p.sby 2>&1 | grep -c "DONE (PASS"); [ $r = 1 ] && echo "PASS  $p" || { echo "FAIL  $p"; bad=1; }; rm -rf $p; done
 plant() { # file, edit, proof, description
-  T=$(mktemp -d); mkdir $T/src $T/formal; cp ../src/*.v $T/src; cp *.sby props.v $T/formal; sed -i "$2" $T/src/$1
+  T=$(mktemp -d); mkdir $T/src $T/formal; cp ../src/*.v $T/src; cp *.sby *.v $T/formal; sed -i "$2" $T/src/$1
   if cmp -s ../src/$1 $T/src/$1; then echo "FAIL  fault was not planted: $4"; bad=1; return; fi
   (cd $T/formal; sby -f $3.sby > log 2>&1)
   if grep -q "failed assertion" $T/formal/log; then echo "PASS  proof notices: $4"; else echo "FAIL  proof missed: $4"; bad=1; fi; rm -rf $T; }
@@ -16,4 +16,5 @@ plant vote.v 's/assign q=(c0&c1)|(c1&c2)|(c0&c2);/assign q=c0;/' control "contro
 plant control.v 's/if(open) n_req=1;/if(seen) n_req=1;/' control "deadline ignored"
 plant control.v 's/if(giveup|~near)/if(~near)/' control "a single hit is accepted as a pair"
 plant hold_timer.v 's/|(hold&~voted)//' hold "a wrong timer runs on unseen"
+plant syndrome.v "s/last<=count;/last<=last|count;/" syndrome "an old round is still counted"
 exit $bad

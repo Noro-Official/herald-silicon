@@ -25,6 +25,7 @@ project:
     - "hold_timer.v"
     - "control.v"
     - "spi_regs.v"
+    - "syndrome.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
@@ -50,14 +51,14 @@ pinout:
   uo[7]: "BUSY"
 
   # Bidirectional pins
-  uio[0]: "GAP2"
-  uio[1]: "GAP3"
-  uio[2]: "GAP4"
-  uio[3]: "GAP5"
-  uio[4]: "GAP6"
-  uio[5]: "GAP7"
-  uio[6]: "GAP8"
-  uio[7]: "GAP9"
+  uio[0]: "SYNDROME_COUNT_0"
+  uio[1]: "SYNDROME_COUNT_1"
+  uio[2]: "SYNDROME_COUNT_2"
+  uio[3]: "SYNDROME_COUNT_3"
+  uio[4]: "SYNDROME_COUNT_4"
+  uio[5]: "SYNDROME_COUNT_5"
+  uio[6]: "SYNDROME_COUNT_6"
+  uio[7]: "SYNDROME_COUNT_7"
 
 # Do not change!
 yaml_version: 6

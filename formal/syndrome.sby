@@ -1,0 +1,12 @@
+[options]
+mode prove
+depth 4
+[engines]
+smtbmc
+[script]
+read_verilog -formal -sv vote.v syndrome.v syndrome_props.v
+prep -top syndrome_props
+[files]
+../src/vote.v
+../src/syndrome.v
+syndrome_props.v

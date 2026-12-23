@@ -18,7 +18,7 @@ module tb; reg clk=0,rst_n=0; always #10 clk=~clk; reg x=0,y=0,mark=0,arm=0,can=
 `else
   for(i=0;i<15;i=i+1) begin u.tdc.ring.d[i]=$rtoi(1000*0.083*(0.8+0.4*($random(seed)&1023)/1023.0)+0.5)/1000.0; lap=lap+2*u.tdc.ring.d[i]; end
 `endif
-  #105 rst_n=1; #500; rdr(8); chk(rd==8'h48,"ID register reads 48h"); chk(oe==8'hFF&&!hold,"after reset: no hold");
+  #105 rst_n=1; #500; rdr(8); chk(rd==8'h48,"ID register reads 48h"); chk(oe==8'h00&&!hold,"after reset: no hold");
   // The window counts gate delays, which change with temperature. Measure the gate delay first, then ask for 10 ns.
   for(k=1;k<8;k=k+6) begin wr(0,8'h02|(k<<4)); wr(0,8'h06|(k<<4)); #1000 gapread; p[k]=gg; end wr(0,0); win=$rtoi((p[7]-p[1])/120.0*10.0); $display("INFO  window set to %0d steps for 10 ns",win);
   rdr(14); base=rd; rdr(15); bs=rd;
