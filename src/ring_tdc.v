@@ -31,9 +31,13 @@ module ring_tdc (input wire start, stop, clr, input wire [7:0] tune, output wire
   assign laps=c; assign done=halt;
 endmodule
 
-// One flip-flop of the photograph.
-module photo_ff (input wire shot, clr, d, output reg q);
-  always @(posedge shot or posedge clr) if(clr) q<=1'b0; else q<=d;
+// One flip-flop of the photograph. A named library cell, so that the layout script can keep it next to the ring.
+(* keep_hierarchy *) module photo_ff (input wire shot, clr, d, output wire q);
+`ifdef SIM
+  reg s; always @(posedge shot or posedge clr) if(clr) s<=1'b0; else s<=d; assign q=s;
+`else
+  (* keep *) sg13cmos5l_dfrbpq_1 u(.CLK(shot),.RESET_B(~clr),.D(d),.Q(q));
+`endif
 endmodule
 
 // One bit that flips on every rising edge of its own clock.

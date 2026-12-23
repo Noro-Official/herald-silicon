@@ -11,5 +11,5 @@ one() { for t in sweep top; do iverilog -g2012 -gspecify -DGL -DRING_DLY=${D[$1]
   { echo "== $1"; vvp $W/sweep$1 > /dev/null; python3 $T/sweep.py $W/$1.txt; vvp $W/top$1 | grep -E "PASS|FAIL|INFO"; } > $W/$1.res 2>&1; }
 for c in fast typ slow; do one $c & done; wait
 for c in fast typ slow; do grep -vE "^PASS  [^s]" $W/$c.res; echo "$c: $(grep -c ^PASS $W/$c.res) passed, $(grep -c ^FAIL $W/$c.res) failed"
-  grep -q "PASS  summary" $W/$c.res && grep -q "whole-lap errors 0 of 1200" $W/$c.res || bad=1; done
+  grep -q "PASS  summary" $W/$c.res && grep -q "whole-lap errors 0 of 1200, beyond 1.7 steps 0$" $W/$c.res || bad=1; done
 [ $bad = 0 ] && echo "PASS  layout" || echo "FAIL  layout"; exit $bad
