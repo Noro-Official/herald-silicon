@@ -6,7 +6,7 @@ module herald_ring (output wire [14:0] n, input wire [7:0] s, input wire en
 `endif
 );
 `ifndef RING_DLY
-  `define RING_DLY 0.113
+  `define RING_DLY 0.083
 `endif
   real d[0:14]; integer k; initial for(k=0;k<15;k=k+1) d[k]=`RING_DLY;   // the test bench may give every gate its own delay
   reg [14:0] m; initial m=15'h5555; assign n=m; genvar i;

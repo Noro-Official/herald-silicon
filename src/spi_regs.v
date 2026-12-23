@@ -10,7 +10,7 @@ module spi_regs (input wire clk, rst, input wire csn, sck, mosi, output wire mis
     7'd5: q=cutoff[7:0]; 7'd6: q={6'd0,cutoff[9:8]}; 7'd7: q={5'd0,tune}; default: q=ro; endcase
   wire set=~rst&~c[1]&up&(n==4'd15)&wr; wire [7:0] b={sh[6:0],d[1]};
   always @* begin v={tune,hold_en,cal,window,len,cutoff};
-    if(rst) v={3'd4,1'b0,1'b0,10'd90,14'd500,10'd0};
+    if(rst) v={3'd0,1'b0,1'b0,10'd120,14'd500,10'd0};
     else if(set) case(addr) 7'd0: v[35:34]={b[0],b[1]}; 7'd1: v[31:24]=b; 7'd2: v[33:32]=b[1:0]; 7'd3: v[17:10]=b; 7'd4: v[23:18]=b[5:0];
       7'd5: v[7:0]=b; 7'd6: v[9:8]=b[1:0]; 7'd7: v[38:36]=b[2:0]; default: ; endcase end
   always @(posedge clk) begin c<={c[1:0],csn}; k<={k[1:0],sck}; d<={d[0],mosi}; cal_go<=0;

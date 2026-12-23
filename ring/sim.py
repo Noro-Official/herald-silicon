@@ -18,11 +18,11 @@ def library(_):                                                                 
     L=[f'.include {P}libs.ref/sg13cmos5l_stdcell/spice/sg13cmos5l_stdcell.spice','X0 n0 en vr n14 vr 0 sg13cmos5l_nand3_1']
     return L+[f'X{i} n{i} n{i-1} vr 0 sg13cmos5l_inv_1' for i in range(1,15)]+[f'C{i} n{i} 0 5f' for i in range(15)]
 def edges(code,corner='mos_tt',T=27,V=1.2,seed=None,res=None,tstop=12,vsrc=None):
-    for nudge in range(4):                                                            # a start point that will not converge is moved by 0.1 mV
-        v=V+1e-4*nudge;d=tempfile.mkdtemp();base=corner.replace('_mismatch','').replace('_stat','')
+    for nudge in range(6):                                                            # a start point that will not converge gets another method, or 0.1 mV more
+        v=V+1e-4*(nudge//3);d=tempfile.mkdtemp();base=corner.replace('_mismatch','').replace('_stat','')
         L=['*',f'.lib {M}cornerMOSlv.lib {corner}',f'.lib {M}cornerRES.lib {res or RES[base]+("_mismatch" if "mismatch" in corner else "")}',f'.param VV={v}',f'.temp {T}',
            vsrc or f'Vd vr 0 {v}',f'Ven en 0 pwl(0 0 1n 0 1.03n {v})']+([f'.option seed={seed}'] if seed else [])+(library(code) if code=='lib' else drawn(code,'mismatch' in corner))
-        L+=['.option method=gear reltol=1e-3',f'.tran 2p {tstop}n','.control','set wr_singlescale','run',f'wrdata {d}/o '+' '.join(f'v(n{i})' for i in range(15)),'.endc','.end']
+        L+=[['.option method=gear reltol=1e-3','.option method=gear reltol=1e-3 gmin=1e-10 itl1=1000','.option method=trap reltol=2e-3 rshunt=1e11 itl1=1000'][nudge%3],f'.tran 2p {tstop}n','.control','set wr_singlescale','run',f'wrdata {d}/o '+' '.join(f'v(n{i})' for i in range(15)),'.endc','.end']
         open(d+'/a.sp','w').write('\n'.join(L)+'\n')
         subprocess.run([NG,'-b',d+'/a.sp'],capture_output=True,cwd=os.environ.get('OSDI_DIR',HERE),env=dict(os.environ,OMP_NUM_THREADS='1'))
         try:a=np.loadtxt(d+'/o')
@@ -48,7 +48,9 @@ def job(j):
                 if k<n:D[g].append(1000*((e[k]-e[0])-(clean[k]-clean[0])))
         s,b=step(clean);x=','.join(f'{np.std(D[g])if D[g] else float("nan"):.1f}' for g in D)+f',{f}'
     else:
-        slow=T<0 or 'ss' in corner or(code!='lib' and code>4);s,b=step(edges(code,corner,T,V,seed,'res_stat' if tag=='proc' else None,18 if slow else 11))
+        slow=T<0 or 'ss' in corner or(code!='lib' and code>4);q=(code,corner,T,V,seed,'res_stat' if tag=='proc' else None);e=edges(*q,18 if slow else 11)
+        if 1<=len(e)<48:e=edges(*q,60);x='slow'                                          # very slow: look again for longer
+        s,b=step(e);x=x if len(e) else 'no start point'
     print(f'ROW,{tag},{code},{corner},{T},{V},{seed or ""},{s:.3f},{b:.4f},{x}',flush=True)
 def jobs():
     S=(1.14,1.2,1.26);J=[('tune',c,'mos_tt',T,V,None) for T in(0,27,60,85) for c in(0,2,3,4,5,6,7) for V in S]+[('tune','lib','mos_tt',T,V,None) for T in(0,27,60,85) for V in S]

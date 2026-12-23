@@ -10,6 +10,7 @@ bus=[x.strip().lstrip('\\').strip() for x in re.search(r'\.n\s*\(\s*\{(.*?)\}',m
 norm=lambda x:x.lstrip('\\').strip()
 load=[[y for y in C if any(p in('A','B','C','D','CLK','A1','A2','B1','A_N','B_N') and norm(v)==t for p,v in y[2].items())] for t in bus]
 direct=sum(any('dfr' in y[0] and 'tdc' in y[1] and norm(y[2]['D'])==t for y in l) for t,l in zip(bus,load))
+if direct<15:print('INFO ',m[0][:300].replace('\n',' '),[y[2]['D'] for y in C if 'dfr' in y[0] and 'tdc' in y[1]][:4])
 chk(len(bus)==15 and direct==15,f'{direct} of 15 ring outputs go straight to their photograph flip-flop, with nothing in between')
 leaf=[y for y in C if 'tdc' in y[1] and re.search(r'sh\W+l[012]',y[1])];ff=[sum(y[2].get('X')==z[2].get('CLK') for z in C) for y in leaf]
 chk(len(leaf)==3 and sum(ff) in(16,17),f'three shutter buffers fire {ff} flip-flops directly')

@@ -41,13 +41,15 @@ if __name__=='__main__':
         sys.exit(not ok)
     # plan: aim 18 um wider than asked, because the layout tool shifts cells afterwards. Move as few flip-flops as possible, each to the nearest place that is far enough from everything it must avoid
     goal=want+18;P=dict(ff);moved=set();x0,y0,x1,y1=die[0]+3,die[1]+4,die[2]-3-W,die[3]-4-H
-    sites=[(x0+i*(x1-x0)/40,round((y0+j*H)/H)*H) for i in range(41) for j in range(int((y1-y0)/H))]
+    sites=[(x0+i*(x1-18-x0)/40,round((y0+j*H)/H)*H) for i in range(41) for j in range(int((y1-y0)/H))]
+    sites=[s for s in sites if not(s[0]<56 and s[1]<46)]                     # the hand-drawn ring sits there
+    edge=lambda n:ks[n][0]=='timer' and ff[n][0]>x1-15                     # timers crowd the right edge, where the tool pushes them about: bring them in
     load=lambda s,n:sum(abs(P[m][0]-s[0])<W and abs(P[m][1]-s[1])<H*.9 for m in P if m!=n)
     for sweep in range(30):
-        badn=[n for n in ks if any(gap(P[n],P[m])<goal for m in e[n])]
+        badn=[n for n in ks if (edge(n) and n not in moved) or any(gap(P[n],P[m])<goal for m in e[n])]
         if not badn: break
         for n in badn:
-            if all(gap(P[n],P[m])>=goal for m in e[n]): continue
+            if all(gap(P[n],P[m])>=goal for m in e[n]) and (n in moved or not edge(n)): continue
             c=[(abs(s[0]-ff[n][0])+abs(s[1]-ff[n][1])+30*load(s,n),s) for s in sites if all(gap(s,P[m])>=goal for m in e[n])]
             if c: P[n]=min(c)[1];moved.add(n)
     print(f'INFO  {len(moved)} flip-flops moved after {sweep} rounds; nearest pair planned: {worst(P,list(ks))[0]:.1f} um')

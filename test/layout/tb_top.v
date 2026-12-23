@@ -16,14 +16,14 @@ module tb; reg clk=0,rst_n=0; always #10 clk=~clk; reg x=0,y=0,mark=0,arm=0,can=
 `ifdef GL
   $sdf_annotate(`SDF,u);
 `else
-  for(i=0;i<15;i=i+1) begin u.tdc.ring.d[i]=$rtoi(1000*0.113*(0.8+0.4*($random(seed)&1023)/1023.0)+0.5)/1000.0; lap=lap+2*u.tdc.ring.d[i]; end
+  for(i=0;i<15;i=i+1) begin u.tdc.ring.d[i]=$rtoi(1000*0.083*(0.8+0.4*($random(seed)&1023)/1023.0)+0.5)/1000.0; lap=lap+2*u.tdc.ring.d[i]; end
 `endif
   #105 rst_n=1; #500; rdr(8); chk(rd==8'h48,"ID register reads 48h"); chk(oe==8'hFF&&!hold,"after reset: no hold");
   // The window counts gate delays, which change with temperature. Measure the gate delay first, then ask for 10 ns.
   for(k=1;k<8;k=k+6) begin wr(0,8'h02|(k<<4)); wr(0,8'h06|(k<<4)); #1000 gapread; p[k]=gg; end wr(0,0); win=$rtoi((p[7]-p[1])/120.0*10.0); $display("INFO  window set to %0d steps for 10 ns",win);
   rdr(14); base=rd; rdr(15); bs=rd;
   arm=1; #100 pmark; wr(5,8'd200); wr(1,win[7:0]); wr(2,win[9:8]); pair(3,30); #1000 chk(nh==0,"holds stay off until switched on over SPI"); rdr(14); chk(rd==base+1,"but the pair is counted");
-  wr(0,8'h01); wr(3,8'd50); wr(4,0); wr(1,win[7:0]); wr(2,win[9:8]); rdr(7); chk(rd==4,"the ring starts in its steady mode"); rdr(3); chk(rd==50,"registers read back");
+  wr(0,8'h01); wr(3,8'd50); wr(4,0); wr(1,win[7:0]); wr(2,win[9:8]); rdr(7); chk(rd==0,"the ring starts in its fast setting, the one that runs in every corner"); rdr(3); chk(rd==50,"registers read back");
   pmark; pair(3,30); #3000 chk(nh==1&&t1-t0>999&&t1-t0<1001,"a pair 3 ns apart raises a 50-clock hold: 1000 ns");
   gapread; g=gg*lap/30; if(lap>0) chk(g>2.8&&g<3.3,"and the gap is measured"); rdr(9); chk(rd[2]===1'b1,"X came first"); 
   pmark; #0 fork begin y=1;#30 y=0; end begin #4 x=1;#30 x=0; end join #3000 rdr(9); chk(rd[2]===1'b0,"then Y first");
