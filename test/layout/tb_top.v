@@ -25,7 +25,7 @@ module tb; reg clk=0,rst_n=0; always #10 clk=~clk; reg x=0,y=0,mark=0,arm=0,can=
   arm=1; #100 pmark; wr(5,8'd200); wr(1,win[7:0]); wr(2,win[9:8]); pair(3,30); #1000 chk(nh==0,"holds stay off until switched on over SPI"); rdr(14); chk(rd==base+1,"but the pair is counted");
   wr(0,8'h01); wr(3,8'd50); wr(4,0); wr(1,win[7:0]); wr(2,win[9:8]); rdr(7); chk(rd==0,"the ring starts in its fast setting, the one that runs in every corner"); rdr(3); chk(rd==50,"registers read back");
   pmark; pair(3,30); #3000 chk(nh==1&&t1-t0>999&&t1-t0<1001,"a pair 3 ns apart raises a 50-clock hold: 1000 ns");
-  gapread; g=gg*lap/30; if(lap>0) chk(g>2.8&&g<3.3,"and the gap is measured"); rdr(9); chk(rd[2]===1'b1,"X came first"); 
+  gapread; g=gg*lap/30; if(lap>0) chk(g>3.2&&g<3.7,"and the gap is measured, with the fixed 0.4 ns of the stop delay on top"); rdr(9); chk(rd[2]===1'b1,"X came first"); 
   pmark; #0 fork begin y=1;#30 y=0; end begin #4 x=1;#30 x=0; end join #3000 rdr(9); chk(rd[2]===1'b0,"then Y first");
   nh=0; pmark; pair(15,20); #3000 chk(nh==0,"15 ns apart is outside the window: no hold"); rdr(15); chk(rd==bs+1,"counted as not a pair");
   pmark; x=1;#20 x=0; #3000 chk(nh==0,"one tile alone: no hold"); rdr(15); chk(rd==bs+2,"counted once");
