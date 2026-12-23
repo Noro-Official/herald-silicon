@@ -1,7 +1,13 @@
 #!/bin/bash
-# Simulates the finished layout with its delays at three corners. Needs Icarus Verilog 12 and the IHP cell library in ../pdk.
-cd "$(dirname "$0")/../.."; W=/tmp/gl; mkdir -p $W; V=../pdk/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog
-python3 test/layout/sim_cells.py $V/sg13cmos5l_stdcell.v $W/cells.v; python3 test/layout/flatten_names.py layout/trial $W
-for c in ${@:-fast typ slow}; do for t in sweep top; do
-  iverilog -g2012 -gspecify -DGL "-DSDF=\"$W/$c.sdf\"" "-DOUT=\"$W/$c.sweep\"" -s tb -o $W/$t$c test/layout/tb_$t.v $W/gl.v $W/cells.v $V/sg13cmos5l_udp.v; done
-  echo "== $c"; vvp $W/sweep$c > /dev/null; python3 test/layout/sweep.py $W/$c.sweep; vvp $W/top$c | grep -E "FAIL|INFO|summary"; done
+# Simulates a finished layout with its delays, cold, typical and hot. Needs Icarus Verilog 12 or later and the IHP cell library.
+# usage: PDK=path/to/IHP-Open-PDK run_layout.sh netlist fast.sdf typ.sdf slow.sdf      (no arguments: the trial layout)
+cd "$(dirname "$0")/../.."; T=test/layout; W=$(mktemp -d); V=${PDK:-../pdk}/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog; bad=0
+[ $# = 4 ] || set -- layout/trial/herald.nl.v layout/trial/herald_{fast,typ,slow}.sdf
+python3 $T/check_ring.py "$1" "$3" || bad=1
+python3 $T/sim_cells.py $V/sg13cmos5l_stdcell.v $W/cells.v && python3 $T/flatten_names.py $W "$@" || exit 1
+one() { for t in sweep top; do iverilog -g2012 -gspecify -DGL "-DSDF=\"$W/$1.sdf\"" "-DOUT=\"$W/$1.txt\"" -s tb -o $W/$t$1 $T/tb_$t.v $W/gl.v $W/cells.v $V/sg13cmos5l_udp.v; done
+  { echo "== $1"; vvp $W/sweep$1 > /dev/null; python3 $T/sweep.py $W/$1.txt; vvp $W/top$1 | grep -E "PASS|FAIL|INFO"; } > $W/$1.res 2>&1; }
+for c in fast typ slow; do one $c & done; wait
+for c in fast typ slow; do grep -vE "^PASS  [^s]" $W/$c.res; echo "$c: $(grep -c ^PASS $W/$c.res) passed, $(grep -c ^FAIL $W/$c.res) failed"
+  grep -q "PASS  summary" $W/$c.res && grep -q "whole-lap errors 0 of 1200" $W/$c.res || bad=1; done
+[ $bad = 0 ] && echo "PASS  layout" || echo "FAIL  layout"; exit $bad

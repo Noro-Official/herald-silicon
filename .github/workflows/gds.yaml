@@ -37,11 +37,33 @@ jobs:
       - name: GL test
         uses: TinyTapeout/tt-gds-action/gl_test@ttihp27a
 
-  viewer:
+  # Herald's own check: the delay ring in the finished layout, simulated with its extracted delays, cold, typical and hot.
+  timing:
     needs: gds
     runs-on: ubuntu-26.04
     permissions:
-      pages: write # to deploy to Pages
-      id-token: write # to verify the deployment originates from an appropriate source
+      contents: read
     steps:
-      - uses: TinyTapeout/tt-gds-action/viewer@ttihp27a
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: GDS_logs
+          path: build
+      - name: Install Icarus Verilog
+        run: |
+          wget -q https://github.com/TinyTapeout/iverilog/releases/download/v13.0/iverilog_13.0-1_amd64.deb
+          sudo apt-get install -y ./iverilog_13.0-1_amd64.deb
+      - name: Get the cell library
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/IHP-GmbH/IHP-Open-PDK pdk
+          git -C pdk sparse-checkout set ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog
+      - name: Simulate the finished layout
+        run: |
+          F=$(dirname "$(find build -path '*final/metrics.json')"); N=tt_um_herald_hold
+          python3 - "$F/metrics.json" <<'P'
+          import json,sys,re
+          for k,v in sorted(json.load(open(sys.argv[1])).items()):
+              if re.search(r'utilization$|instance__count$|die__area|setup__ws$|hold__ws$|drc_error|lvs.*error|antenna.*count$|power__total', k): print('METRIC', k, v)
+          P
+          S() { ls "$PWD/$F/sdf/$1/"*.sdf; }
+          PDK=$PWD/pdk bash test/layout/run_layout.sh "$PWD/$F/nl/$N.nl.v" "$(S nom_fast_1p32V_m40C)" "$(S nom_typ_1p20V_25C)" "$(S nom_slow_1p08V_125C)"

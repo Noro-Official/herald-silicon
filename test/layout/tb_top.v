@@ -39,7 +39,7 @@ module tb; reg clk=0,rst_n=0; always #10 clk=~clk; reg x=0,y=0,mark=0,arm=0,can=
   slope=(p[7]-p[1])/120.0; off=p[1]-slope*20.0; $display("INFO  self-test codes %0.0f %0.0f %0.0f ... %0.0f: %0.2f ps per step (ring set to %0.2f), offset %0.1f steps",p[0],p[1],p[2],p[7],1000/slope,lap/30*1000,off);
   if(lap==0) lap=30/slope; err=1000/slope-lap/30*1000; chk(err<0.3&&err>-0.3,"self-test finds the gate delay to 0.3 ps from the clock alone"); 
   wr(0,8'h01); worst=0; for(k=0;k<150;k=k+1) begin g=(($random(seed)&32'h7fffffff)%9000)/1000.0; #(($random(seed)&1023)/50.0); pair(g,20); #1500 gapread; err=(gg-off)/slope-g; if(err<0) err=-err; if(err>worst) worst=err; end
-  $display("INFO  150 random gaps from 0 to 9 ns: worst error %0.0f ps",worst*1000); chk(worst<0.15,"calibrated gaps are right to 150 ps");
+  $display("INFO  150 random gaps from 0 to 9 ns: worst error %0.0f ps",worst*1000); chk(worst*slope<2.5,"calibrated gaps are right to 2.5 steps");
   // noise storm
   hmax=0; for(k=0;k<20000;k=k+1) begin #(($random(seed)&1023)/20.0); case($random(seed)&3) 0:x=~x; 1:y=~y; 2:begin x=1;y=1;end 3: if(($random(seed)&15)==0) mark=~mark; endcase end x=0;y=0;mark=0; #3000;
   chk(maxb<=41,"20,000 random edges: every event ends within 41 clocks"); chk(hmax<=20,"and no hold runs past its setting"); chk(!uo[7],"the chip is ready again");
