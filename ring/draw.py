@@ -56,7 +56,7 @@ for i in range(15):
     # buffer from the library, upside down, with its output up to the top edge
     xl=x-.48
     for n,dx in(('sg13cmos5l_buf_1',0),('sg13cmos5l_fill_2',1.92)):C.insert(db.CellInstArray(L.cell(n).cell_index(),db.Trans(db.Trans.M0,g(xl+dx),g(yR+3.78))))
-    vias('v1',xl+1.36,35.5,xl+1.65,35.9);box('m1',xl+1.4,35.53,xl+1.61,35.83);box('m2',xl+1.4,35.5,xl+1.61,H-.0);pin('m2',f'n[{i}]',xl+1.4,H-.6,xl+1.61,H)
+    vias('v1',xl+1.36,35.5,xl+1.65,35.9);box('m1',xl+1.4,35.5,xl+1.61,35.9);box('m2',xl+1.4,35.5,xl+1.61,H-.0);pin('m2',f'n[{i}]',xl+1.4,H-.6,xl+1.61,H)
 C.insert(db.CellInstArray(L.cell('sg13cmos5l_fill_2').cell_index(),db.Trans(db.Trans.M0,g(cx(0)-.48-.96),g(yR+3.78))))
 # ---- column 15: the two diodes and the mirror that set both bias lines
 x=cx(15);box('act',x-.73,yBP,x+.73,yBP+5)
@@ -75,8 +75,10 @@ for i in range(16):box('m2',cx(i)-.74 if i<15 else cx(i)-.2,yBP+.5,cx(i)-.42 if 
 hrow('m2',cx(1)+.5,x+.1,T(4));box('m2',x-.1,T(4)-.1,x+.1,yBP+.6)                                                             # 14 enables tied to the supply
 hrow('m2',2.1,cx(0)+.8,T(4));via('v2',2.25,T(4),True);hrow('m3',0,2.35,T(4));pin('m3','en',0,T(4)-.1,.6,T(4)+.1)
 box('psd',cx(0)-1.1,yP-.3,cx(15)+1.1,yBP+5.3);box('nw',cx(0)-1.6,yP-.31,cx(15)+1.6,yR+.3)
+for i in(2,5,8,11):                                       # ground taps between the stages, so that no transistor is far from one
+    x=cx(i)+1.44;box('act',x-.15,yB+.3,x+.15,yB+2.2);box('psd',x-.33,yB+.1,x+.33,yB+2.4);conts(x,yB+.3,yB+2.2);vcol('m1',x,yB+.3,yB+2.2,.26);[via('v1',x,yB+.55+.5*k) for k in range(4)]
 # ---- bias transistors: 24 equal fingers, the reference pair in the middle
-ax,ay=2.2,10.9;box('act',ax,ay,ax+21.42,ay+5);col=lambda j:ax+.26+.88*j;fin=lambda j:col(j)+.44
+ax,ay=2.2,10.9;box('act',ax,ay,ax+21.64,ay+5);col=lambda j:ax+.26+.88*j;fin=lambda j:col(j)+.44
 for j in range(24):vcol('poly',fin(j),10.2 if 1 else 0,ay+5.18,.5)
 for a,b in((0,10),(11,12),(13,23)):box('poly',fin(a)-.25,10.2,fin(b)+.25,10.5)
 for j in range(25):
@@ -93,7 +95,7 @@ vcol('m1',col(12),9.5,ay+.2,.16);hrow('m1',1.98,col(12)+.08,9.6);vcol('m1',2.08,
 def res(xl,yb,w,l):                                      # body from xl to xl+l
     box('sal',xl,yb-.2,xl+l,yb+w+.2);box('pres',xl,yb,xl+l,yb+w)
 def strip(xa,xb,yb,w):box('poly',xa,yb,xb,yb+w);box('ext',xa-.18,yb-.18,xb+.18,yb+w+.18);box('psd',xa-.18,yb-.18,xb+.18,yb+w+.18)
-def head(x,yb,w):conts(x,yb,yb+w);vcol('m1',x,yb,yb+w,.2)
+def head(x,yb,w):conts(x,yb,yb+w);vcol('m1',x,yb,yb+w,.28)
 strip(3.25,19.11,7.0,2);res(3.68,7.0,2,15);head(3.4,7.0,2);head(18.96,7.0,2)
 strip(11.85,19.11,3.6,2);res(12.28,3.6,2,6.4);head(12.0,3.6,2);head(18.96,3.6,2);vcol('m1',18.96,3.6,9.7,.2)
 tx=lambda k:3.2+1.06*(7-k);strip(tx(7)-.15,tx(0)+.15,3.1,3)
@@ -104,20 +106,20 @@ hrow('m1',tx(0),12.1,4.6)
 for j in range(4):                                       # tap switches, in pairs that share the output
     a=tx(7-2*j);box('act',a-.15,1.75,a+1.21,2.35);conts(a+.53,1.75,2.35);vcol('m1',a+.53,1.75,2.35,.21);via('v1',a+.53,2.05)
     for d,k in((.265,7-2*j),(.795,6-2*j)):
-        vcol('poly',a+d,1.05,2.53,.13);cen('poly',a+d,1.2,.3,.3);cen('cont',a+d,1.2,.16,.16);via('v1',a+d,1.2);vcol('m2',a+d,0,1.35,.21);pin('m2',f's[{k}]',a+d-.105,0,a+d+.105,.6)
+        vcol('poly',a+d,1.05,2.53,.13);cen('poly',a+d,1.2,.3,.3);cen('cont',a+d,1.2,.16,.16);cen('m1',a+d,1.1,.21,.5);via('v1',a+d,1.2);vcol('m2',a+d,0,1.35,.21);pin('m2',f's[{k}]',a+d-.105,0,a+d+.105,.6)
 hrow('m2',2.5,tx(1)+.7,2.05,.3);vcol('m2',2.6,1.9,10.5,.2)
-via('v1',3.4,8.0);via('v2',3.4,8.0);hrow('m3',1.0,3.5,8.0,.3)                                                                             # supply for R1
+via('v1',3.4,8.0);via('v2',3.4,8.0);cen('m2',3.4,8.0,.4,.4);hrow('m3',1.0,3.5,8.0,.3)                                                                             # supply for R1
 # ---- bias capacitors: MOS gates, 5 um long
 qx=27.0;fx=lambda j:qx+.34+2.5+5.38*j
 for y,t in((9.7,'n'),(1.9,'p')):
     box('act',qx,y,qx+16.44,y+6);top=17.1 if t=='n' else 8.45
     for j in range(3):vcol('poly',fx(j),y-.18,top,5)
     for j in range(4):
-        X=qx+.26+5.38*j;conts(X,y,y+6);vcol('m1',X,y,y+6,.2)
+        X=qx+.15+5.38*j;conts(X,y,y+6);vcol('m1',X,y,y+6,.2)
         if t=='n':[via('v1',X,q) for q in(11.4,11.9,12.4,12.9)]
         else:vcol('m2',X,5.15,6.95,.21);[(via('v1',X,q),via('v2',X,q)) for q in(5.3,5.8,6.3,6.8)]
-box('poly',26.0,8.15,fx(2)+2.5,8.45);cen('cont',26.2,8.3,.16,.16);via('v1',26.2,8.3);via('v2',26.2,8.3);vcol('m3',26.2,8.15,14.9,.2);via('v2',26.2,14.7)
-[cen('cont',fx(j)+d,8.3,.16,.16) for j in range(3) for d in(-1,0,1)];box('m1',26.1,8.2,fx(2)+1.1,8.4)
+box('poly',26.0,8.15,fx(2)+2.5,8.45);cen('cont',26.2,8.3,.16,.16);via('v1',26.2,8.3);via('v2',26.2,8.3);cen('m2',26.2,8.3,.4,.4);vcol('m3',26.2,8.15,14.9,.2);via('v2',26.2,14.7)
+[cen('cont',fx(j)+d,8.3,.16,.16) for j in range(3) for d in(-1,0,1)];box('m1',26.1,8.2,fx(2)+1.2,8.4)
 box('psd',qx-.3,1.6,qx+16.74,8.2);box('nw',qx-.6,1.3,45.6,8.6);box('act',44.7,1.9,45.1,7.9);conts(44.9,1.9,7.9);vcol('m1',44.9,1.9,7.9,.2);vcol('m2',44.9,5.15,6.95,.21);[(via('v1',44.9,q),via('v2',44.9,q)) for q in(5.3,5.8,6.3,6.8)]
 # ---- supplies: metal-3 bars that the chip's metal-4 straps land on, trunks at both sides, and the guard ring
 box('m2',.8,5.0,1.7,yR+.2);box('m3',.8,5.0,48.0,7.0);vias('v2',.85,5.05,1.65,6.95);box('m3',.8,7.7,1.7,8.2);vias('v2',.85,7.75,1.65,8.15)
@@ -132,7 +134,7 @@ for l,e in(('act',.3),('psd',.27-.15),('m1',.26)):
 for i in range(int((W-1.4)/.36)):[cen('cont',.8+.36*i,y,.16,.16) for y in(.45,H-.45)]
 for i in range(int((H-1.4)/.36)):[cen('cont',x,.8+.36*i,.16,.16) for x in(.45,W-.45)]
 vias('v1',49.8,1,50.1,H-1)
-x=cx(15)-1.2;vcol('m3',x,14.0,32.45,.3);vias('v2',x-.15,14.1,x+.15,15.5);via('v2',x,32.25);via('v1',x,32.25);
+x=cx(15)-1.2;vcol('m3',x,14.0,32.45,.3);vias('v2',x-.15,14.1,x+.15,15.5);via('v2',x,32.25);via('v1',x,32.25);cen('m2',x,32.25,.4,.4);
 pin('m3','VPWR',.8,5.0,48.0,7.0);pin('m3','VGND',x0,yB+.3,cx(14)+.8,yB+2.2)
 box('bnd',0,0,W,H)
 C.flatten(True)

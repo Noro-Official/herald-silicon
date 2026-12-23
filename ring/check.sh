@@ -10,7 +10,8 @@ P
 say $? "the drawing script gives exactly the layout in src/ring"; diff -q herald_ring.lef $R/../src/ring/herald_ring.lef > /dev/null; say $? "and the same outline for the automatic tools"
 QT_QPA_PLATFORM=offscreen klayout -b -r $T/klayout/tech/drc/ihp-sg13cmos5l.drc -rd input=$RING_GDS -rd topcell=herald_ring -rd report=$W/drc.lyrdb -rd no_recommended=true -rd density=false > drc.log 2>&1
 [ -s drc.lyrdb ] && [ "$(grep -c '<item>' drc.lyrdb)" = 0 ] && grep -q "completed in" drc.log; say $? "design rules (foundry deck in KLayout): no violations"
-for t in lvs pex; do magic -dnull -noconsole -rcfile $T/magic/ihp-sg13cmos5l.magicrc $R/extract_$t.tcl > $t.log 2>&1; done
+for t in drc lvs pex; do magic -dnull -noconsole -rcfile $T/magic/ihp-sg13cmos5l.magicrc $R/extract_$t.tcl > $t.log 2>&1; done
+grep -q 'DRC style is now' drc.log && ! grep -qE '^DRC [0-9]' drc.log; say $? "design rules (Magic, a second checker): no violations"
 python3 $R/sch.py; sed 's/herald_flat/herald_ring/' lvs.spice > lay.spice
 netgen -batch lvs "lay.spice herald_ring" "herald_ring_sch.spice herald_ring" $T/netgen/ihp-sg13cmos5l_setup.tcl lvs.rpt > lvs.log 2>&1; grep -q "Circuits match uniquely" lvs.rpt; say $? "layout against schematic (Magic and Netgen): match uniquely"
 python3 - ring_pex.spice $R/ring_pex.spice <<'P'
